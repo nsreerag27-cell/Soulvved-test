@@ -1,0 +1,7 @@
+MOONFALL V10 - GenZ footer matches the new GenZ UI
+- Cream grid-paper footer with a thick black top edge and a yellow strip, like the cards in the story section.
+- "LEVEL COMPLETE" pixel tag, big Bricolage headline, yellow "Be an early member" button with violet hard shadow.
+- The two-V animation is kept (black V + violet V slide together as the footer rises).
+- Link columns are white cards with black borders and violet hard shadows; links get a yellow highlight and a pixel arrow on hover.
+- "Back to top" is a yellow pixel button. Mobile stacks everything in one column and keeps the bottom bar clear of the music player.
+- Light and Dark footers are untouched.

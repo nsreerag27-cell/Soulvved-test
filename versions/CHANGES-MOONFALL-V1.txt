@@ -1,0 +1,13 @@
+MOONFALL V1  (built on V16)
+===========================
+1. Automatic Light / Dark mode
+   - First visit: the page follows the visitor's system setting (dark system -> Dark mode, light -> Light).
+   - If the system setting changes while the page is open (and the visitor has not used the toggle), the page follows it.
+   - Once the visitor uses the Dark Mode toggle, their choice is saved and wins over the system setting.
+   - A tiny script at the top of <body> applies the theme before first paint, so there is no flash of the wrong theme.
+2. Logo goes to section 1
+   - Clicking the logo (top left) scrolls to the top of the page in Light, Dark and GenZ modes.
+   - GenZ uses its own smooth inertial scroll; Light/Dark use smooth native scroll.
+   - The logo is now a real link (works with keyboard and screen readers).
+Files touched: index.html, script.js, styles.css.
+Next in the plan: shared SEO pages (About, How it works, FAQ, Safety and privacy, Blog) + Light/Dark SEO, then loader, then GenZ redesign.

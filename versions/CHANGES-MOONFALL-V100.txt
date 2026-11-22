@@ -1,0 +1,6 @@
+V100 (built on V99) - Dark-mode toggle, Light state: real sun and drifting clouds
+- Sun: glowing white-gold disc with a soft breathing halo and a faint slow flare (the spoke-style rays are gone).
+- Sky: deeper blue to pale blue with inner depth. Five soft layered clouds drift right to left (40-72 s across), small/faint ones slower.
+- Dark state (moon, twinkling stars, dark sky) unchanged; clouds fade out as the knob slides. Respects reduced motion.
+- Markup updated on all pages incl. blog (hidden SVG defs added after <body>); CSS in styles.css + pages.css.
+- Pitfall fixed while building: home page has a ".tg i" rule, so the new parts use <b> instead of <i>.
