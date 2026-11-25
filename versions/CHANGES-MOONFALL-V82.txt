@@ -1,0 +1,8 @@
+MOONFALL V82 (built on V81)
+- Features: the separate "Features built for parents" section is gone. Section 6 now has a sliding switch
+  ("For prospects" | "For parents"); heading, intro line and cards change together. Arrow keys also switch.
+  Parents' cards now use the same flip-card design as prospects. The old "For prospects/For parents" tag is removed.
+- All feature cards have a metallic finish (brushed silver in Light, gunmetal violet in Dark, violet metal on the back,
+  hover glint; glint off under reduced motion). GenZ is unchanged (whole #nm hidden there).
+- Section numbers: 6 Features, 7 Share your thoughts, 8 FAQ. Side dots are now 8.
+Files: index.html, styles.css (switcher + metallic block at the end; thoughts block renamed #n7; FAQ rule #n8), script.js.

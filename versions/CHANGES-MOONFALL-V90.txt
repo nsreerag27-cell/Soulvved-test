@@ -1,0 +1,9 @@
+MOONFALL V90 (built on V89)
+- Footer V V mark (all pages, Light and Dark) is now the exact logo V: traced from the supplied logo files
+  (Polygon_2/Polygon_3/Group_60), 98% shape match and same colours: back V #2F1B8F, front V #5A4BFF, front V offset
+  79/160 of a V width as in the logo. Replaces the old thick round-stroke "V V" drawing.
+  Animation kept: the two Vs slide in from the sides as the footer reveals and spread slightly on hover
+  (reduced motion: no movement). A thin light rim keeps the dark back V visible on the indigo/black footer.
+- The Section 7 "Heard. Thank you." mark now uses the same exact V (was an approximate trace).
+- Inner pages (pages.css) also get the V89 Light-mode footer glow, so every page's footer matches the home page.
+Files: all .html pages (footer SVG), index.html (thank-you mark), styles.css, pages.css.

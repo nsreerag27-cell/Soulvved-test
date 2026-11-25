@@ -1,0 +1,7 @@
+MOONFALL V33 (on top of V32)
+- Section 2 doodles restored to the V30 set (arrow, chat bubble, sparkles, plus).
+- Section 4: camera now pink (#ff7ac6), corner sparkle now yellow (#ffd23f).
+- Section 3 reworked: two new fine-line doodles in the style of your references:
+  a clinking champagne-glass toast (celebration after the yes) at the bottom-right of the card,
+  and a looping ribbon line ending in a heart with tiny pink hearts floating off (top-right).
+- Sections 5 and 6 remain doodle-free.

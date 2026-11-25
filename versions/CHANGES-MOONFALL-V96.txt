@@ -1,0 +1,4 @@
+V96 (built on V95) - no header bar in Light mode
+- The header has no background, blur, border or shadow any more: only the logo, the two toggles and "Be an early member" float on the page.
+- The empty parts of the header no longer catch clicks, so nothing behind it is blocked; the logo, toggles and button stay clickable.
+- Light only (Dark and GenZ headers unchanged). Home (styles.css) and inner pages (pages.css).

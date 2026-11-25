@@ -1,0 +1,4 @@
+MOONFALL V108  (18 Nov 2026)
+- "?" marks (Light + Dark): three depth layers. Far = small, soft-blurred, faint, slow gentle float.
+  Mid = medium, slight blur. Near = largest, sharp, brightest, deepest shadow, biggest float and tilt.
+- Lighter weight (600 instead of 800) and 10% dimmer than the "families ask" heading. GenZ untouched.

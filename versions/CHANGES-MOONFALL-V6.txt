@@ -1,0 +1,15 @@
+MOONFALL V6  (built on Moonfall V5)
+===================================
+Loading screen rebuilt (tasks 4 and 5):
+  - Coin slot: a coin spins down into a lit slot (4 coins in the run) under a blinking INSERT COIN label; a progress bar runs along the bottom.
+  - 12 words, in this order: English Solvved, Hindi, Tamil, Telugu, Malayalam, Kannada, Punjabi ਸੋਲਵਡ, French Sölvde, Bengali সলভড্, Spanish Sólvd, Korean 솔브드, Arabic سولفد.
+    ~0.37 s each. Font size is 50% of before (clamp(23px,5.5vw,66px)). English is no longer shown twice (the loader's animation starts at first paint instead of flashing a static word first).
+  - FIXED TIMELINE: words+coin+bar run 4.4 s, then a 0.55 s wipe = under 5 s. It is a pure CSS timeline, so it never ends early because the page is ready (all "stop when ready" code removed) and cannot stutter because of work behind it.
+  - Three looks, decided in <head> before first paint:
+      GenZ  : dark #07040f, #2f1b8f glow + grid (the existing look)
+      Dark  : #0a0615, soft purple glow, Poppins 800 words
+      Light : white, lavender glow + grid, deep-purple Poppins 800 words
+    Light/Dark follow the saved toggle choice, else the system setting.
+  - When it runs: every page load / reload in Light, Dark and GenZ, and when GenZ Mode is toggled on. NOT when switching Light <-> Dark with the toggle, and not when GenZ is toggled off.
+  - Page scroll is locked while it runs; a safety timer cleans up at 6.5 s if the animationend event never fires.
+Files: index.html (head script, loader markup), styles.css (loader block), script.js (loader section).

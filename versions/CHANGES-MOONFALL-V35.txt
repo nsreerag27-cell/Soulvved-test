@@ -1,0 +1,8 @@
+MOONFALL V35 (on top of V34)
+- Labels now start with a capital letter: The spark / The ask / The forever / The rant booth, Early access · Now open,
+  First in line, Your turn, Story 01/03, Scroll, That's a wrap, music player titles, ticker items.
+  (HTML text changed; the lowercase CSS transform was removed.)
+- Bug fix: the side dots (right edge) did not follow the scroll. They only updated while the story scene was changing,
+  so after the story ended they jumped to "Rant" too early (at the start of scene 3) and never switched back to
+  the right dot when scrolling up. They are now computed from the real scroll position on every scroll,
+  in both directions: hero, spark, ask, forever, rant.

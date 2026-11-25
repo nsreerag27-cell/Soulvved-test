@@ -1,0 +1,9 @@
+MOONFALL V30 (on top of V29)
+- New fine-line doodle set (one shared library, drawn as thin monoline icons) replacing the repeated thick squiggle + star everywhere.
+- Each section has its own set, chosen to match its purpose:
+  Section 2: curved arrow (swipe), chat bubble, sparkles.
+  Section 3: sunburst star (proposal), laurel sprig, approval tick, plus mark.
+  Section 4: rings, gem, camera (send photos), spiral, sparkles.
+  Footer: laurel sprig, curved arrow, asterisk, sparkle.  Rant booth: spiral, sunburst, sparkle, loop.
+- Removed the thick wavy squiggles and the yellow scribble loop (they read childish).
+- Footer doodles hidden on phones (they overlapped content).

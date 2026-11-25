@@ -1,0 +1,1 @@
+Moonfall V23 (from V21): game-oriented wording replaced across GenZ mode; no design changes. 1P READY -> EARLY ACCESS · NOW OPEN; PRESS START -> FIRST IN LINE; family_chat.exe -> family group chat; PLAYER 2 JOIN -> YOUR TURN; SCENE 01/03 -> STORY 01/03; LEVEL COMPLETE ★ -> THAT'S A WRAP ♡. Code and CSS comments no longer mention arcade/pixel.

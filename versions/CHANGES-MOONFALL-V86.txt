@@ -1,0 +1,10 @@
+MOONFALL V86 (built on V85)
+Story sections 2-4 (3D phone):
+- Fix: step dots, floating chips and the highlighted (non-faded) text now come from the same scroll position as the phone,
+  so they can no longer disagree (e.g. "Shared shortlist" screen with step-1 chips and faded text). The old section
+  observer no longer drives the steps once the 3D phone is ready.
+- Sharper phone screen on normal (1x) laptop screens: the phone is rendered at 1.5x and scaled down (supersampling).
+- Lighter load: when the phone is still it renders at 25 fps (was 30); 60 fps only while it turns.
+Files: script.js, assets/phone3d.js.
+Note: opening index.html straight from Downloads (file://) makes the browser use the slow backup model loader;
+test from the deployed site or a local server for real speed.

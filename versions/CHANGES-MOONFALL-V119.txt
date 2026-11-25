@@ -1,0 +1,15 @@
+MOONFALL V119 · built on V118 · 22 Nov 2026
+Tidy-up of the project folder. No design or content changes.
+
+WHAT CHANGED
+- New folder "favicon": all icon files moved into it
+  (favicon.ico, favicon.png, favicon-light-32/48/192.png, favicon-dark-32/48/192.png, apple-touch-icon.png).
+- Every page now points to the new paths: index.html, our-story.html, faq.html, how-it-works.html,
+  safety-privacy.html and the four blog pages. The Light/Dark favicon switch still works.
+- vercel.json: /favicon.ico is served from /favicon/favicon.ico, for browsers and crawlers
+  that ask for it at the site root.
+- New folder "versions": all CHANGES-MOONFALL-V*.txt notes moved into it (including this one).
+
+TESTED
+- Home, Our Story, FAQ and a blog page load all their icons with no missing files or errors.
+- Favicon swaps between the light and dark icon when switching modes.

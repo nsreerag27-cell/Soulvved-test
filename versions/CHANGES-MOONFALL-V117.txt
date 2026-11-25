@@ -1,0 +1,36 @@
+MOONFALL V117 · built on V116 · 22 Nov 2026 · PROTOTYPE FOR APPROVAL
+GenZ mode design clean-up after two reviews: Anthropic's frontend-design skill and the ui-ux-pro-max
+skill (run from your downloaded copy). Colour palette: option A, the current GenZ colours, kept.
+No wording changes. Untouched: hero chat window, chai rant booth, sticky notes, music player,
+fonts, letter hover, grid background, Light mode, Dark mode, loader, toggles, SEO pages.
+
+REMOVED (read as template / AI-made)
+- "02 — Why we built it" labels above every heading.
+- Giant outlined section numbers and the "05 / 10" header counter (sections are not steps).
+  Numbers stay only where order matters: How it works 01–04 and the story 01–03.
+  Menu items and the wipe title card no longer show numbers either.
+- Highlighted single words except the hero's yellow "blesses" (GenZ's original signature):
+  "mid", "group chats" and "Sound familiar?" are now plain.
+- Fade-up on every card. The motion you asked for stays: smooth scroll, letter reveals on
+  headings, sections opening, wipes, menu, sideways How it works gallery, marquee, cursor.
+- Extra italic labels on buttons ("The full tea", "No pressure", "Anonymous", "Spread the word",
+  "Four steps, zero drama", "Vibe 01–03"), the "Scroll, bestie" and "Keep scrolling" cues,
+  and → arrows in button and link text. "First in line" and "Your turn" (GenZ originals) stay.
+
+CHANGED
+- Two worlds: the two routes are now two little chat threads (same words), matching the hero chat,
+  instead of two more white boxes.
+- Safety: four big lines on the yellow section with drawn icons, no boxes.
+- For parents: the 🙋 and 👨‍👩‍👧 badges are now drawn SVG icons (no emoji as icons).
+- Step cards: "Designer, Kochi" and "First call: Sat, 7 pm, planned by both" (no middle dots).
+- Contrast: the small yellow-on-violet and violet-on-yellow labels that failed 4.5:1 are gone;
+  remaining text pairs pass.
+
+FILES
+- Changed: index.html (GenZ markup, version tags), genz.js, genz.css.
+
+TESTED
+- 1440 and 390 px: no sideways overflow, no console errors.
+- Wheel to bottom and back, PageDown, Menu jump, Next bar, side dots, "Wait, how does it work?".
+- GenZ waitlist submit, spill button, invite with ?invite=1.
+- GenZ → Light → GenZ → Dark: nothing left behind.

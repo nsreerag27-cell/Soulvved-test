@@ -1,0 +1,1 @@
+Moonfall V16: GenZ story transitions (sections 2-4): removed the glitch effect (pixel-row shifts and coloured streaks); gentler sine easing; finer scroll sampling for smoother motion. A single clean scan line remains.

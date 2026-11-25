@@ -1,0 +1,58 @@
+MOONFALL V113 · built on V112 · 19 Nov 2026
+Phones and tablets (up to 1023 px wide), Normal mode (Light + Dark). Desktop and GenZ mode look the same as V112.
+
+WHAT CHANGED
+1. Header (phones, tablets, landscape phones)
+   - Compact header (logo + menu) also on landscape phones; the toggles move into the menu.
+   - The header's "Be an early member" button waits until the hero's own button has scrolled away.
+   - Side dots hidden below 1024 px (the top progress line still shows position).
+2. Section 1 · Hero
+   - Phones: centred; label, headline, card deck, then text, full-width button, "See how it works", and 2 / 1 / 0 on one slim line.
+     Card deck scaled to 60% so the button stays on the first screen; two chips (Liked by Mom, Shortlisted by Dad).
+   - Tablets: headline across the top; text, button and numbers on the left; card deck with all three chips on the right.
+   - Landscape phones: smaller headline, numbers hidden, card deck sized to the short screen.
+   - Cards can be dragged left/right on touch screens; mouse tilt is ignored for touch; the 3D chips sit in front of the cards.
+   - "See how it works" points to the new How it works section on phones and tablets.
+3. Sections 2–4 · How it works (new section #nhw; the 3D phone story is hidden on phones and tablets)
+   - Step card (Swipe people who fit / One shared shortlist / Match, families meet) with a ring that fills over 5 s.
+   - Three 2D phones (Discover, Shared shortlist, It's a match) take turns in front every 5 s; the step card, its line and
+     the glow follow the front phone's colour (#5b4bff, #2f1b8f, #8a7dff). Tap a step to jump. Light sweep on each switch,
+     floating hearts on the match screen. Pauses when off screen or in a background tab.
+4. Section 5 · Two logins (new section #m5; #n5 hidden on phones and tablets)
+   - "I am looking for a partner / a parent" switch with a sliding pill.
+   - Phones: one card at a time with a coloured header band (Soulvved V shapes drifting), four features, Shared tag.
+   - Tablets: both cards side by side; the chosen one lifts with a violet outline.
+   - Join button changes to "Join early as a prospect / a parent".
+5. Section 6 · Features (new section #m6; #n6 hidden on phones and tablets)
+   - "For myself / For my child" switch changes heading, text and all six features.
+   - One violet panel (title, short line, detail) + six tiles; layout never changes when tapping.
+     Phones: panel on top, 3 × 2 tiles. Tablets: list on the left, panel on the right.
+   - Moves on every 4 s with a progress line on the chosen tile; tapping restarts the count; pauses off screen.
+6. Section 7 · Your thoughts
+   - Phones and tablets: the floating cards become two rows drifting in opposite directions under the heading
+     (no overlap with the heading). Tap a card to read it; Prev / Next go through the rows.
+   - Your shared thought appears at the front of the rows as a violet "You · just now" card.
+   - The writing pad and thank-you card are unchanged.
+7. Section 8 · FAQ (phones and tablets)
+   - Compact: heading, then the six questions as numbered rounded cards with a ＋ that turns into a ×,
+     then "Still unsure?…", the button and the link. "?" marks hidden.
+8. Footer (phones and tablets)
+   - Links in two columns (Trust under Explore), © and "Back to top" on one line, shorter overall.
+
+BUG FIX (affects every screen size, no design change)
+   - FAQ questions on the home page could not be opened in V112: the click code also picked up the quote marks
+     on the thought cards and stopped with an error. It now only looks at the FAQ's own questions (script.js).
+
+FILES
+   index.html      new sections #nhw, #m5, #m6 and the #n7mq rows (hidden at 1024 px and wider)
+   responsive.css  V113 blocks at the end
+   script.js       hero fit, swipe, header button, How it works, Two logins, Features, thoughts rows, FAQ fix
+
+NOT DONE YET
+   Responsive pass for the separate pages (About, FAQ, How it works, Safety & privacy, Blog) and for GenZ mode.
+   The 3D phone file still downloads on phones and tablets (it is only hidden there); it could be skipped for speed.
+
+UPDATE (V113, same version)
+   - index.html now loads styles.css, responsive.css and script.js with "?v=113", so phones and browsers that kept the
+     old V112 files fetch the new ones. A <meta name="soulvved-version" content="Moonfall V113"> tag shows which
+     version is live (view the page source).

@@ -1,0 +1,12 @@
+MOONFALL V79 - 3D phone model compressed with Meshopt
+
+- assets/iphone.glb, iphone.glb.gz, iphone.glb.js replaced with a Meshopt-compressed copy of the same model:
+  download (.gz) 1.31 MB -> 0.87 MB (33% smaller); unpacked 2.22 MB -> 1.21 MB (46%); backup .js 2.95 MB -> 1.61 MB.
+- Model is identical: same 64,954 triangles, 51,836 vertices, 34 materials, 10 textures; vertex positions
+  unchanged (0 mm drift). Rendered comparison from front, back and camera close-up: no visible difference.
+- assets/phone3d.js: added the Meshopt decoder (about 25 KB, 6.5 KB gzipped) and one change to the model
+  loader so it can read the compressed file. Nothing else in the viewer changed.
+- Checked on the real page: the 3D phone loads from the .gz route and from the double-click (.js) route,
+  tapping the phone still advances the screens, no script errors.
+- Note: the old phone3d.js cannot read the new model, so always upload phone3d.js and the three model files together.
+- Not changed: screens/screen-1..3.png are still missing (placeholder screens show), same as V78.

@@ -1,0 +1,9 @@
+MOONFALL V3  (built on Moonfall V2)
+===================================
+Solid reveal footer on the home page (Light, Dark and GenZ) and on the shared pages:
+  - Light: the page accent purple. Dark and GenZ: near-black with a purple glow (Dark footer can be refined later).
+  - It overlaps the end of the last section with rounded top corners (a peek), then its content rises and fades in as you scroll (JS sets --fp from scroll position).
+  - Contents: headline, "Be an early member" button, link columns (Explore: How it works, FAQ, Blog; Company: About, Home; Trust: Safety & privacy), large Soulvved wordmark, copyright, Back to top.
+  - Removed: the "Soul + vved (Wed) = Soulvved = solved" line, the three logo tiles, and their CSS.
+  - The side section dots hide while the footer is on screen; "Back to top" works like the logo (GenZ uses its smooth scroll).
+  - Last FAQ section is slightly shorter (100vh - 56px) so the footer edge peeks at the end.

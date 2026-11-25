@@ -1,0 +1,9 @@
+MOONFALL V78 - smaller 3D phone model (option B)
+
+- assets/iphone.glb, iphone.glb.gz, iphone.glb.js replaced with the compressed model:
+  download 2.11 MB -> 1.31 MB (38% smaller); unpacked 3.86 MB -> 2.22 MB; backup file 5.1 MB -> 2.95 MB.
+- How: positions stored as 16-bit, normals/tangents/vertex tint as 8-bit (standard KHR_mesh_quantization, which the
+  site's loader already supports). Textures, materials, colours and polygon count unchanged.
+- Checked: the phone loads from all three routes (.gz, plain .glb, backup .js). Rendered comparison against the
+  original from 6 angles: 99.96-99.99% of pixels within 3% (see phone-model-comparison.html).
+- No code changed. The early-download change is NOT in this version.

@@ -1,0 +1,4 @@
+MOONFALL V91 (built on V90)
+- Light-mode footer V V recoloured to suit the indigo footer: back V #8A7DFF (brand light violet), front V #FFFFFF.
+  Same exact logo shape and animation; the thin light rim is dropped in Light mode (no longer needed).
+- Dark mode keeps the logo colours (#2F1B8F / #5A4BFF). Applies to every page (styles.css + pages.css).

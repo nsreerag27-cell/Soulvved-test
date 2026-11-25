@@ -1,0 +1,18 @@
+MOONFALL V118 · built on V117 · 22 Nov 2026
+Light mode is back to the V114 design. GenZ mode stays as in the V117 prototype (to be worked on later).
+
+WHAT CHANGED
+- Removed the V115 Light-mode redesign: light.css and light.js are deleted, and their two extra
+  fonts (Barlow Condensed, JetBrains Mono) are no longer loaded.
+- V115 changed nothing else in Normal mode, so Light mode is now exactly V114:
+  same Normal-mode markup, same styles.css, same hero cards, 3D phone, rant booth and toggles.
+- Dark mode was never touched and is unchanged.
+- GenZ mode: unchanged from V117 (prototype, not yet approved).
+
+FILES
+- Deleted: light.css, light.js
+- Changed: index.html (fonts link, removed the two light-mode file tags, version tags)
+
+TESTED
+- Light mode at 1440 px matches V114; no sideways overflow, no console errors.
+- Light → GenZ → Light → Dark switching works; header and footer text return to Normal wording.

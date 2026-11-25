@@ -1,0 +1,8 @@
+MOONFALL V69 - new GenZ Mode toggle (option B: swipe the profile card)
+- The old green/red neo-brutalist switch with the smiley is replaced by a swipe toggle, same size as the Dark Mode switch on every screen (90x40 design size, zoom .6; .5 on phones).
+- Off: a round pill like the Dark Mode switch, with a little profile card on the left and "> > ♡" arrows that pulse toward the heart. Every ~6 s, while off and untouched, the card nudges right as if asking to be pulled.
+- On: square-cornered yellow track with the violet shadow, dark heart, red like-badge on the card.
+- Use: drag the card right/left (past halfway or a quick flick commits, short of that it springs back), or tap it, or focus it and press Space/Enter, or click the "GenZ Mode" text. Touch swipes work.
+- Behaviour behind it is unchanged: the same loading animation plays in both directions, saved state restores on load, the page starts from the top when leaving GenZ.
+- Reduced-motion visitors get no animations. Light/Dark pages otherwise untouched.
+- Files: index.html (markup), styles.css (.sw rules replace the old .main-toggle rules), pages.css (size rule), script.js (swipe handling).

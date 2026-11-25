@@ -1,0 +1,8 @@
+MOONFALL V103 - 18 Nov 2026
+Fix: hovering a floating thought card in Section 7 looked glitchy.
+- Cause: the hover zoom used CSS `scale`, which also scaled the card's position, so the card jumped right/down by ~7% of its position (up to ~80px), often slipping out from under the pointer and flickering.
+- Hover zoom now happens in place (in the script, around the card's centre).
+- On hover the card stops at once and the whole field settles; other cards dim smoothly; mouse depth effect holds still while a card is hovered.
+- Short grace delay on leaving a card so edges don't flicker.
+- Cards keep clear of the right-side section dots and screen edges, even when zoomed.
+- Removed the frosted blur behind cards (heavy to redraw while moving); cards are slightly more opaque to keep the same look.

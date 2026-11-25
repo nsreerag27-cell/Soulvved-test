@@ -1,0 +1,1 @@
+Moonfall V15: fixed 3D phone tap (Light/Dark). The tap handler was attached on window 'load', but phone3d.js is injected after the loader, so it never attached. Now attached in the script's onload.

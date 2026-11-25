@@ -1,0 +1,13 @@
+MOONFALL V72
+GenZ Mode switch: bigger profiles, match moment, hop and wiggle (only the switch changed)
+
+ON   The two matched profiles are bigger and fill the yellow track, centred and level.
+     Alive: they bob gently in turn, the heart badge beats, and five bigger hearts float up on their own every 5 seconds.
+     Match moment (when it switches on, and again every time you hover on desktop): the two profiles fly in from either side
+     and meet, a bright red light flashes only between them (a glowing seam where they overlap, double beat),
+     eight small red and violet sparks and six hearts pop. The track itself stays yellow. No circle.
+OFF  Glow chase chevrons and aurora edge as V71. New: hover (desktop) and the profile hops twice with a little tilt
+     and its green online dot blinks.
+Same size as the Dark Mode switch (desktop and phone). Drag, tap, flick, the "GenZ Mode" label and Space/Enter work.
+Reduced-motion users get no animation. Hover effects are desktop only; phones get the match moment, bobbing and hearts.
+Files: index.html (switch markup), styles.css (.sw block), script.js (match-moment class on switch-on).

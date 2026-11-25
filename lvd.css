@@ -1,0 +1,171 @@
+/* =====================================================================
+   MOONFALL V123 · DARK MODE = the Light-mode design, only the colours change
+   lv.js switches body.lv on in Normal mode (Light and Dark) and adds body.lvd
+   in Dark. Layout, fonts, motion and content all come from lv.css, exactly as
+   in Light mode. This file only recolours.
+   Palette (inspired by the Netflix careers site: warm near-black, warm white,
+   one brand colour used as light):
+     page   #09070C   surfaces #141117 / #1C1820   lines rgba(247,241,243,.09)
+     text   #F7F1F3   soft text #A69FA8
+     violet #5B4BFF (buttons, the brand)  #8B7FFF (accents)  #D9D4FF (pale)
+   Selectors start with body.lv.lvd:not(.genz) so they outrank the older Dark
+   rules (body.dark:not(.genz) ...), which still load for the other pages.
+   ===================================================================== */
+body.lv.lvd:not(.genz){
+ --d-bg:#09070C;--d-sf:#141117;--d-sf2:#1C1820;--d-sf3:#100D13;
+ --d-ln:rgba(247,241,243,.09);--d-ln2:rgba(247,241,243,.16);
+ --d-tx:#F7F1F3;--d-mu:#A69FA8;--d-vio:#5B4BFF;--d-vio-h:#6E60FF;--d-vio-l:#8B7FFF;--d-vio-c:#D9D4FF;
+ --lv-haze:var(--d-bg);--lv-card:var(--d-sf);--lv-ink:var(--d-tx);--lv-soft:var(--d-mu);
+ --lv-vio:var(--d-vio-l);--lv-vio2:var(--d-vio);--lv-night:var(--d-sf);--lv-gold:var(--d-vio-c);
+ --ink:var(--d-tx);--mute:var(--d-mu);--sf:var(--d-sf);--sf2:var(--d-sf2);--ln:var(--d-ln);--ac:var(--d-vio-l);
+ background:var(--d-bg);color:var(--d-tx)
+}
+body.lv.lvd:not(.genz) ::selection{background:var(--d-vio);color:#fff}
+/* no spotlights in Dark: the glows that moved between sections and the light that followed the mouse are gone */
+body.lv.lvd:not(.genz) .bg{display:none}
+/* the Light-mode pastel glows are not used; the violet light bands (lv.js) are the moving background */
+body.lv.lvd:not(.genz) .lv-bg i{display:none}
+
+/* ---------- header, buttons ---------- */
+body.lv.lvd:not(.genz) nav{background:rgba(9,7,12,.72)!important;border-color:var(--d-ln);box-shadow:0 14px 34px -20px rgba(0,0,0,.9)!important}
+body.lv.lvd:not(.genz) nav .tg>span:first-child,body.lv.lvd:not(.genz) nav .tg>label:first-child{color:var(--d-mu)}
+body.lv.lvd:not(.genz) .n-prog i{background:var(--d-vio)}
+/* buttons: warm white with near-black text (no violet fill), a soft lilac tint on hover */
+body.lv.lvd:not(.genz) .btn{background:var(--d-tx);color:var(--d-bg);box-shadow:none}
+body.lv.lvd:not(.genz) .btn:hover{background:var(--d-vio-c);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #nm .n-ghost{color:var(--d-tx);background:rgba(247,241,243,.08);border-color:var(--d-ln2)}
+body.lv.lvd:not(.genz) #nm .n-ghost:hover{background:rgba(247,241,243,.16)}
+body.lv.lvd:not(.genz) :focus-visible{outline-color:var(--d-vio-l)}
+
+/* ---------- 1 · hero ---------- */
+body.lv.lvd:not(.genz) #n1{background:linear-gradient(180deg,#141020 0%,rgba(9,7,12,0) 100%)}
+body.lv.lvd:not(.genz) .lv-sky{display:none}
+body.lv.lvd:not(.genz) #n1 .n-copy .tag{background:rgba(247,241,243,.06);border-color:var(--d-ln2);color:var(--d-tx)}
+body.lv.lvd:not(.genz) #n1 .n-copy .tag::before{background:var(--d-vio-l);box-shadow:0 0 0 4px rgba(139,127,255,.18)}
+body.lv.lvd:not(.genz) #n1 .n-acts button{background:var(--d-sf);color:var(--d-mu);box-shadow:0 0 0 1px var(--d-ln2) inset,0 18px 30px -18px rgba(0,0,0,.9)}
+body.lv.lvd:not(.genz) #n1 .n-acts button[data-a=u]{color:#E2A33A}
+body.lv.lvd:not(.genz) #n1 .n-acts .y{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #n1 .n-pc{box-shadow:0 60px 80px -50px rgba(0,0,0,.95),0 0 0 1px rgba(247,241,243,.14) inset}
+body.lv.lvd:not(.genz) #n1 .n-hint{color:var(--d-mu)}
+
+/* ---------- 2 · why we built it ---------- */
+body.lv.lvd:not(.genz) #wy{--wbg:var(--d-bg);--wpap:var(--d-sf);--wink:var(--d-tx);--wsoft:var(--d-mu);--wv:var(--d-vio-l);--wind:var(--d-vio-c)}
+body.lv.lvd:not(.genz) #wy .wy-p{background:linear-gradient(180deg,var(--d-sf) 55%,var(--d-sf2));box-shadow:0 0 0 1px var(--d-ln) inset,0 50px 90px -60px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) #wy .wy-back{fill:var(--d-sf2)}
+body.lv.lvd:not(.genz) #wy .wy-pocket{fill:var(--d-sf3)}
+body.lv.lvd:not(.genz) #wy .wy-flp{fill:#2A2370}
+body.lv.lvd:not(.genz) #wy .wy-seal{background:var(--d-vio)}
+body.lv.lvd:not(.genz) #wy .wy-chips li{background:var(--d-sf2);color:var(--d-tx)}
+body.lv.lvd:not(.genz) #wy .wy-btn{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #wy .wy-btn:hover{background:var(--d-vio-c);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #wy .wy-line{background:var(--d-vio-l)}
+
+/* ---------- 3 · two worlds ---------- */
+body.lv.lvd:not(.genz) #tw .tw-c{background:var(--d-sf);box-shadow:0 0 0 1px var(--d-ln) inset,0 40px 70px -55px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) .sv-i{background:var(--d-sf2);color:var(--d-vio-l)}
+
+/* ---------- 4 · intent ---------- */
+body.lv.lvd:not(.genz) #it .it-g::before{background:rgba(247,241,243,.12)}
+body.lv.lvd:not(.genz) #it .it-g::after{background:linear-gradient(90deg,var(--d-vio),var(--d-vio-c))}
+body.lv.lvd:not(.genz) #it .it-c:hover{background:rgba(247,241,243,.05)}
+body.lv.lvd:not(.genz) #it .it-c[aria-checked=true]{background:var(--d-sf);box-shadow:0 0 0 1px var(--d-ln) inset,0 30px 60px -45px rgba(0,0,0,.95)!important}
+body.lv.lvd:not(.genz) #it .it-k{border-color:rgba(247,241,243,.25);background:var(--d-bg)}
+body.lv.lvd:not(.genz) #it .it-c:hover .it-k{border-color:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #it .it-c[aria-checked=true] .it-k{background:var(--d-vio);border-color:var(--d-sf);box-shadow:0 0 0 1.5px var(--d-vio),0 10px 20px -8px rgba(91,75,255,.8)}
+@media(max-width:860px){body.lv.lvd:not(.genz) #it .it-g::after{background:linear-gradient(180deg,var(--d-vio),var(--d-vio-c))}}
+
+/* ---------- 5 · how it works: Midnight blue (a deep version of Light mode's blue), soft lighter-blue glows ---------- */
+body.lv.lvd:not(.genz){--hw-grad:
+  radial-gradient(24% 11% at 14% 20%,rgba(120,140,255,.16),transparent 100%),
+  radial-gradient(20% 9% at 84% 25%,rgba(40,60,170,.4),transparent 100%),
+  radial-gradient(34% 15% at 42% 40%,rgba(120,140,255,.12),transparent 100%),
+  radial-gradient(22% 10% at 90% 52%,rgba(40,60,170,.35),transparent 100%),
+  radial-gradient(28% 12% at 10% 64%,rgba(120,140,255,.14),transparent 100%),
+  radial-gradient(30% 13% at 62% 76%,rgba(40,60,170,.35),transparent 100%),
+  radial-gradient(20% 8% at 26% 86%,rgba(120,140,255,.12),transparent 100%),
+  linear-gradient(180deg,#14205E 0%,#192779 30%,#1C2C85 58%,#192779 82%,#14205E 100%)}
+body.lv.lvd:not(.genz) #story .n-chip{background:rgba(247,241,243,.1);border-color:rgba(247,241,243,.18)}
+body.lv.lvd:not(.genz) #story .n-chip i{background:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #story .btn,body.lv.lvd:not(.genz) #nhw .btn{background:var(--d-tx);color:var(--d-bg);box-shadow:none}
+body.lv.lvd:not(.genz) #story .btn:hover,body.lv.lvd:not(.genz) #nhw .btn:hover{background:var(--d-vio-c);color:var(--d-bg)}
+
+/* ---------- 6 · for parents ---------- */
+body.lv.lvd:not(.genz) #n5 .n-who{background:rgba(247,241,243,.06);border-color:var(--d-ln2)}
+body.lv.lvd:not(.genz) #n5 .n-who .n-wl{color:var(--d-mu)}
+body.lv.lvd:not(.genz) #n5 .n-who button{color:var(--d-tx)}
+body.lv.lvd:not(.genz) #n5 .n-who button:hover{background:rgba(247,241,243,.1)}
+body.lv.lvd:not(.genz) #n5 .n-who button[aria-checked=true]{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #n5 .n-role{background:var(--d-sf);box-shadow:0 0 0 1px var(--d-ln) inset,0 40px 70px -55px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) #n5 .n-ri{background:var(--d-sf2)!important;color:var(--d-vio-l)!important}
+body.lv.lvd:not(.genz) #n5 .n-ri svg{color:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #n5 .n-role .tag{color:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #n5 .n-role .you{background:var(--d-vio);color:#fff}
+body.lv.lvd:not(.genz) #n5 .n-roles[data-pick=p] .n-role[data-who=p],body.lv.lvd:not(.genz) #n5 .n-roles[data-pick=q] .n-role[data-who=q]{box-shadow:0 0 0 2px var(--d-vio-l),0 50px 80px -50px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) .sv-free{color:var(--d-mu)}
+body.lv.lvd:not(.genz) .sv-free::before{background:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #m5 .m-sw .mpill{background:var(--d-tx)}
+
+/* ---------- 7 · respect is built in ---------- */
+body.lv.lvd:not(.genz) #sf .sf-c{background:var(--d-sf);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(1){background:linear-gradient(180deg,var(--d-sf2) 30%,#2A2370 100%);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(4){background:linear-gradient(160deg,var(--d-vio) 0%,#2E2496 100%);box-shadow:none}
+body.lv.lvd:not(.genz) .lv-ui .pill{background:rgba(247,241,243,.08);border-color:var(--d-ln2)}
+body.lv.lvd:not(.genz) .lv-ui .pill.lt{background:var(--d-sf3);border-color:var(--d-ln2);color:var(--d-tx);box-shadow:0 20px 30px -24px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) .lv-ui .pill.lt .ic{background:var(--d-sf2);color:var(--d-vio-l)}
+body.lv.lvd:not(.genz) .lv-ui .av{border-color:var(--d-sf3)}
+body.lv.lvd:not(.genz) .lv-ui .bt{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) .lv-ui .bt.o{background:rgba(247,241,243,.14);color:#fff;border-color:rgba(247,241,243,.25)}
+
+/* ---------- 8 · story cards and the moving words ---------- */
+body.lv.lvd:not(.genz) #st .st-c{box-shadow:0 0 0 1px rgba(247,241,243,.1) inset,0 50px 80px -50px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) .lv-mq i{background:var(--d-vio)}
+body.lv.lvd:not(.genz) .lv-mq .tr.b span.o{color:var(--d-vio-l)}
+
+/* ---------- 10 · thoughts: Midnight blue, deepest in the middle ---------- */
+body.lv.lvd:not(.genz){--dusk:#0E1645 0%,#0F1749 10%,#111A50 22%,#131D58 34%,#152061 46%,#17236A 58%,#192673 69%,#1A297B 79%,#1B2A80 88%,#1C2B83 96%,#1C2C85 100%}
+body.lv.lvd:not(.genz) #n7 .tc{background:rgba(247,241,243,.06)!important;border-color:rgba(247,241,243,.12)!important}
+body.lv.lvd:not(.genz) #n7 .tc .q{color:var(--d-vio-c)}
+
+/* ---------- 11 · FAQ ---------- */
+body.lv.lvd:not(.genz) #faq2 .q{background:var(--d-sf);box-shadow:0 0 0 1px var(--d-ln) inset}
+body.lv.lvd:not(.genz) #faq2 .q:hover{box-shadow:0 0 0 1px var(--d-ln2) inset,0 24px 40px -32px rgba(0,0,0,.95)}
+body.lv.lvd:not(.genz) #faq2 .q button{color:var(--d-tx)}
+body.lv.lvd:not(.genz) #faq2 .q button::after{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) #faq2 .q p{color:var(--d-mu)}
+body.lv.lvd:not(.genz) #n8 .more a{color:var(--d-vio-l)}
+
+/* ---------- footer: Midnight blue at the top fading into the page black at the bottom ---------- */
+body.lv.lvd:not(.genz) .ft{background:linear-gradient(180deg,#1C2C85 0%,#18267A 25%,#121B55 55%,#0D1238 80%,#09070C 100%)!important}
+body.lv.lvd:not(.genz) .ft-v .v1{fill:var(--d-vio-l)}
+body.lv.lvd:not(.genz) .ft-v .v2{fill:var(--d-tx)}
+body.lv.lvd:not(.genz) .ft-v{filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+body.lv.lvd:not(.genz) .ft .ft-btn{background:var(--d-tx);color:var(--d-bg)}
+body.lv.lvd:not(.genz) .ft .ft-btn:hover{background:var(--d-vio-c);color:var(--d-bg)}
+body.lv.lvd:not(.genz) .ft-cols a:hover{color:var(--d-vio-c)}
+body.lv.lvd:not(.genz) .lv-word{background:linear-gradient(180deg,rgba(247,241,243,.34),rgba(139,127,255,.1) 70%,rgba(247,241,243,0) 100%);-webkit-background-clip:text;background-clip:text}
+
+/* side dots */
+/* side scroll: quiet thin lines instead of dots and a violet pill; the current one is longer and white.
+   Each line keeps a 22 x 12 px tap area (padding), so it stays easy to click. */
+body.lv.lvd:not(.genz) .dots{gap:2px;align-items:flex-end;right:14px}
+body.lv.lvd:not(.genz) .dots a,body.lv.lvd:not(.genz).lv-bl .dots a{box-sizing:content-box;width:12px;height:2px;padding:5px 0 5px 10px;border-radius:2px;background:rgba(247,241,243,.28);background-clip:content-box;transition:width .4s,background-color .4s}
+body.lv.lvd:not(.genz) .dots a:hover{background-color:rgba(247,241,243,.6)}
+body.lv.lvd:not(.genz) .dots a.on,body.lv.lvd:not(.genz).lv-bl .dots a.on{width:26px;height:2px;border-radius:2px;background:var(--d-tx);background-clip:content-box}
+/* the page scrollbar: slim and dark, like the page */
+html:has(body.lv.lvd:not(.genz)){scrollbar-color:#3A3542 #09070C;scrollbar-width:thin}
+
+/* ---------- the moving background in Dark: bands of violet light (lv.js builds them in .lv-bg) ---------- */
+.lv-cur{display:none}
+body.lv.lvd:not(.genz) .lv-cur{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;
+ -webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,transparent 72%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,transparent 72%)}
+.lv-cur b{position:absolute;top:0;height:100%;width:var(--w);left:var(--x);opacity:var(--o);
+ background:linear-gradient(90deg,transparent,rgba(91,75,255,.55) 24%,rgba(139,127,255,.85) 45%,var(--hot,rgba(170,160,255,.9)) 50%,rgba(139,127,255,.85) 55%,rgba(91,75,255,.55) 76%,transparent);
+ transform:translate3d(var(--dx,0px),0,0) scaleY(var(--sy,1));transform-origin:50% 100%;will-change:transform,opacity}
+/* a soft dark veil keeps the middle of the screen (where the text is) calm */
+body.lv.lvd:not(.genz) .lv-bg canvas{display:none}
+
+/* text on the Midnight blue panels: a cool white that sits well on blue */
+body.lv.lvd:not(.genz) #hw,body.lv.lvd:not(.genz) #story,body.lv.lvd:not(.genz) #nhw,body.lv.lvd:not(.genz) #nm>#n7,body.lv.lvd:not(.genz) .ft{color:#F2F3FA}
+body.lv.lvd:not(.genz) #story .btn,body.lv.lvd:not(.genz) #nhw .btn,body.lv.lvd:not(.genz) .ft .ft-btn{background:#F2F3FA}
+body.lv.lvd:not(.genz) .ft-v .v1{fill:#8E9BFF}
+body.lv.lvd:not(.genz) .lv-word{background:linear-gradient(180deg,rgba(242,243,250,.38),rgba(142,155,255,.08) 70%,rgba(242,243,250,0) 100%);-webkit-background-clip:text;background-clip:text}

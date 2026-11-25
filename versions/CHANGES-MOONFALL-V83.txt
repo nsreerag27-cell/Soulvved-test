@@ -1,0 +1,10 @@
+MOONFALL V83 (built on V82)
+- Feature cards: the flipped (inside) face is now a smooth satin metal (no grain), Light and Dark.
+- Performance:
+  * 3D phone adapts its resolution: if frames stay slow (about under 22 fps) it lowers render resolution in steps (floor 60%) so scrolling stays smooth on weaker devices.
+  * Animations only run for sections on screen; everything behind the loading animation is paused until the loader ends.
+  * "Be an early member" shine now uses transform (no layout work every frame).
+  * Section 7 border now spins as a GPU-composited ring (was repainting every frame).
+  * Sections 6-8 are skipped by the browser while off screen (content-visibility).
+- Not changed: loader timing / early model download (still optional, ask if wanted).
+Files: styles.css, script.js, index.html (one <i class="bd"> in section 7), assets/phone3d.js.

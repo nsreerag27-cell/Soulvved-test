@@ -1,0 +1,14 @@
+MOONFALL V75 - logo size and position
+
+Cause: logo-light.png was cropped (145x88) but logo-dark.png was a padded 220x220 square with the logo in the middle.
+The dark one was drawn in a 64x64 box with negative margins, so it sat ~12px to the right and had a different box
+size, which made the logo jump when switching Light/Dark/GenZ.
+
+- logo-dark.png cropped to the logo only (145x88), the same size and ratio as logo-light.png. No pixels were scaled.
+- Nav (index + all inner pages), loader: both logos now use the same CSS box (26px high, 21px on phones, width auto),
+  so they overlap at exactly the same position. Measured: Light and Dark nav logo at identical x/y/width/height on
+  desktop and phone, 42.83x26 = 145:88 (no stretching).
+- GenZ nav logo uses the same box; its visible size is unchanged.
+
+Not changed (tell me if you want them done): og-image.png has the small logo scaled up (blurry) and overlapping the
+tagline; favicon.png is a plain "S", not the logo. Both need the original logo artwork (SVG/high-res) to redo properly.

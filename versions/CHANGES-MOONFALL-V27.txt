@@ -1,0 +1,1 @@
+Moonfall V27 (from V26): section 3 art now uses the second supplied line-art proposal illustration, filled with flat theme colours (pink kurta, light-pink dupatta, violet skirt, cream shirt, violet tie, mint trousers, skin tones, red ring box, pink hearts) with its own black outlines; assets/proposal.png (46 KB).

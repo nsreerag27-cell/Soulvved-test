@@ -1,0 +1,49 @@
+/* MOONFALL V121 · optional name + email for thoughts (Normal) and rants (GenZ). Markup added by rant-contact.js. */
+.who{font-family:inherit}
+.who-t{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.who-t em{font-style:normal;opacity:.6;font-weight:500}
+.who-plus{position:relative;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;flex:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.who-plus::before,.who-plus::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;margin:-.75px 0 0 -4px;background:currentColor;border-radius:1px}
+.who-plus::after{transform:rotate(90deg)}
+.who.open .who-plus{transform:rotate(45deg)}
+.who-f:not([hidden]){animation:whoin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes whoin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.who-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who input{box-sizing:border-box;width:100%;min-width:0;font:inherit;margin:0}
+.who-n,.who-err{margin:8px 0 0;font-size:13px;line-height:1.4}
+
+/* ---------- Normal mode (Light and Dark): sits under the thoughts pad, on the dark booth ---------- */
+.who.who-pad{position:relative;z-index:3;pointer-events:auto;width:min(640px,92vw);margin:12px auto 0;text-align:center;color:rgba(242,240,255,.78)}
+#n7 .who.who-pad .who-t{font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;color:inherit;transition:background .3s}
+#n7 .who.who-pad .who-t:hover,#n7 .who.who-pad .who-t:focus-visible{background:rgba(255,255,255,.1)}
+#n7 .who.who-pad .who-t:focus-visible{outline:2px solid #9C92FF;outline-offset:2px}
+#n7 .who.who-pad .who-f{margin-top:10px;text-align:left}
+#n7 .who.who-pad input{padding:13px 16px;border-radius:14px;font-size:15px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);outline:none;transition:border-color .25s,background .25s}
+#n7 .who.who-pad input::placeholder{color:rgba(242,240,255,.5)}
+#n7 .who.who-pad input:focus{border-color:#9C92FF;background:rgba(255,255,255,.12)}
+#n7 .who.who-pad input[aria-invalid=true]{border-color:#FF9BB0}
+#n7 .who.who-pad .who-n{text-align:center;color:rgba(242,240,255,.55);font-size:13px}
+#n7 .who.who-pad .who-err{text-align:center;color:#FFB4C2}
+
+/* ---------- GenZ: a chip in the chai bar that opens a small card above it ---------- */
+.who.who-chai{position:relative;white-space:normal;pointer-events:auto}
+.who-chai .who-t{font:700 14px/1.1 var(--gdf,inherit);color:var(--gblk,#16101f);background:#FFF8E6;border:3px solid var(--gblk,#16101f);border-radius:4px;box-shadow:4px 4px 0 var(--gv,#7c5cff);padding:8px 11px 9px;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.who-chai .who-t:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--gv,#7c5cff)}
+.who-chai .who-t:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--gv,#7c5cff)}
+.who-chai .who-t:focus-visible{outline:3px solid var(--gblk,#16101f);outline-offset:3px}
+.who-chai .who-t em{display:none}
+.who-chai .who-plus{width:14px;height:14px;border-width:2px}
+.who-chai .who-f{position:absolute;left:50%;bottom:calc(100% + 16px);width:min(320px,82vw);box-sizing:border-box;padding:14px;z-index:6;background:#FFF8E6;border:3px solid var(--gblk,#16101f);border-radius:6px;box-shadow:6px 6px 0 var(--gv,#7c5cff);translate:-30% 0}
+.who-chai .who-row{grid-template-columns:1fr;gap:8px}
+.who-chai input{padding:10px 12px!important;border-radius:4px!important;border:2px solid var(--gblk,#16101f)!important;background:#fff!important;color:var(--gblk,#16101f)!important;font:600 15px var(--gdf,inherit)!important;outline:none;box-shadow:none}
+.who-chai input::placeholder{color:#8a7d70!important}
+.who-chai input:focus{box-shadow:3px 3px 0 var(--gv,#7c5cff)!important}
+.who-chai input[aria-invalid=true]{border-color:#C2183D}
+.who-chai .who-n{color:#5b4a3c;font:500 12.5px/1.4 var(--gdf,inherit)}
+.who-chai .who-err{color:#C2183D;font:600 12.5px/1.4 var(--gdf,inherit)}
+
+@media(max-width:640px){
+ .who-row{grid-template-columns:1fr}
+ .who-chai .who-f{translate:-50% 0}
+}
+@media(prefers-reduced-motion:reduce){.who-f:not([hidden]){animation:none}.who-plus{transition:none}}

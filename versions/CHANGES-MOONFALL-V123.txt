@@ -1,0 +1,71 @@
+MOONFALL V123 · built on V122 (which it includes) · 25 Nov 2026 · RELEASED
+Dark mode now uses the same design as Light mode, in Dark mode's own colours.
+
+WHAT CHANGED
+- Dark mode has the same layout, transitions, content and placeholder photos as Light mode: hero with the profile
+  deck, the invitation card, two worlds with the knot, intent, How it works with the 3D phone, For parents, Respect
+  is built in, story cards, the moving words, thoughts, FAQ and the footer with the big "Soulvved" word.
+- Colours are Dark mode's existing ones only (near-black page, deep violets, lavender accent #9C8CFF, light lavender
+  text). No new colour was added. Where Light mode uses gold (the knot, the intent bar) Dark uses lavender.
+- Section 5 (How it works), the thoughts and the footer use the same gradients as Light mode, made from Dark mode's
+  violets: section 5 a blended violet with soft lavender glows; thoughts a deep centre melting outward into violet;
+  the footer deep at the bottom behind the big word, violet around it (no lilac).
+- Background: instead of the thin contour threads, the same lines are drawn as star dust (small specks of light
+  scattered along each line, a few brighter ones). They still drift with the scroll and bend around the pointer.
+- Dark mode's existing soft glows that move from section to section as you scroll are kept.
+- The light that followed the mouse is removed in Dark mode (on phones and tablets it only drifted with the scroll,
+  so it stays there).
+
+NOT CHANGED
+- Light mode and GenZ look exactly as before. Our Story page unchanged (it already had Light and Dark in V120).
+
+FILES
+- lv.js (design now on in Dark too; star dust), new lvd.css (Dark colours), index.html (lvd.css link, versions).
+
+TESTED
+- Dark at desktop 1440, tablet 820 and phone 375: every section, no sideways scroll, no console errors.
+- Switching Dark > Light > Dark and into GenZ and back works cleanly.
+- Smoothness of the star dust while scrolling must be checked on a real screen (the preview pauses animation).
+
+ROUND 2 (25 Nov): new Dark colours, no spotlights, light bands instead of star dust
+- Layout, fonts, components, motion and content stay exactly as in Light mode; only the colours change.
+- New palette, inspired by the Netflix careers site: warm near-black page (#09070C), dark warm-grey cards (#141117),
+  warm white text (#F7F1F3), soft grey text (#A69FA8), and ONE brand colour, Soulvved violet (#5B4BFF buttons,
+  #8B7FFF accents, #D9D4FF pale touches). No purple-tinted page, no glows on cards.
+- Section 5, thoughts and footer keep Light mode's gradients, made from the new palette: section 5 melts from deep
+  violet-black into the brand violet and back; thoughts and footer are dark in the middle/bottom, violet at the edges.
+- Footer logo: violet and warm white. Buttons: solid violet; on violet panels they are warm white.
+- Spotlights removed in Dark: the glows that moved between sections and the light that followed the mouse.
+- The star dust is gone. Dark's moving background is now soft bands of violet light rising from the bottom of the
+  screen (like stage light). They lean toward the mouse and brighten near it, and sway gently as you scroll.
+  Plain gradients moved with transforms, so they are light on performance.
+- Working pages, not for the live site: dark-options.html, dark-sample.html.
+- Tested: every section at 1440, phone 375; Light > Dark > GenZ > Dark switching; no errors, no sideways scroll.
+- Files: lv.js (light bands, star dust removed), lvd.css (rewritten palette), index.html.
+
+ROUND 3 (25 Nov): Midnight blue for section 5, thoughts and footer (user's choice, option D)
+- The rest of Dark mode stays as in round 2 (warm near-black page, violet buttons, light bands).
+- Section 5 (How it works): deep Midnight blue (#14205E to #1C2C85) with soft lighter-blue glows, like a deep
+  version of Light mode's blue section.
+- Thoughts: Midnight blue, deepest in the middle (#0E1645) and brighter blue at the edges (#1C2C85).
+- Footer: Midnight blue at the top fading into the page black at the bottom, behind the big "Soulvved" word.
+  Logo: periwinkle and white. Text on these panels is a cool white (#F2F3FA).
+- Working pages, not for the live site: dark-options.html, dark-sample.html, dark-panels.html. The navy test copy
+  (D:\Soulvved Claude\prototypes\moonfall-v123-navy) was only a sample.
+- File: lvd.css (version 123.2 in index.html).
+
+ROUND 4 (25 Nov): Dark mode buttons and side scroll (Light mode unchanged)
+- "Be an early member" and the other main buttons are now warm white with near-black text (were violet),
+  with a soft lilac tint on hover. The heart button on the hero card matches.
+- Side scroll: the dots on the right edge (with the violet pill for the current section) are now thin quiet
+  lines; the current one is longer and white. Each keeps a comfortable click area.
+- The page scrollbar is slim and dark to match the page.
+- File: lvd.css (version 123.3 in index.html).
+
+RELEASE (25 Nov, approved by the user)
+- Applied to the live folder together with all of V122. Every CSS/JS tag in index.html is now ?v=123, and
+  phone3d.js is loaded as ?v=123 (index.html preload and script.js), so returning visitors get the new files.
+- Files changed in the live folder: index.html, styles.css, lv.css, lv.js, lvd.css (new), script.js,
+  assets/phone3d.js, our-story.html, safety-privacy.html, versions/ (V122 and V123 notes).
+- Not copied (working pages only): photo-options.html, dark-options.html, dark-panels.html, dark-sample.html.
+- Nothing committed or pushed.

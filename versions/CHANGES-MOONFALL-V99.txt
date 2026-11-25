@@ -1,0 +1,3 @@
+V99 (built on V98) - same header in Dark mode
+- Dark header: no bar; a soft dark wash (rgba(10,6,21,.84>.62), 12px blur) that fades out over 54px below it, same mask as Light.
+- Home (styles.css, body.dark:not(.genz) nav) and inner pages (pages.css, html.dark nav.pn). GenZ header unchanged.

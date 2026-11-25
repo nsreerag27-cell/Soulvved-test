@@ -1,0 +1,10 @@
+MOONFALL V84 (built on V83)
+Story sections 2-4 (3D phone):
+- The phone now turns WITH the scroll (scroll-linked, not a timed animation): one full turn between each pair of steps,
+  the screen swaps while the back faces you, step dots/chips follow. Rotation eases with a time-based smoother, and the phone
+  renders at up to 60 fps while it is moving (30 fps when still).
+- Tapping the phone (or Enter/Space) scrolls smoothly to the next step. Hint now reads "Scroll to turn the phone".
+- Sharper screen: render resolution cap raised (desktop 1.75x, phones 1.5x); the adaptive slow-device reduction (V83) is now far
+  less eager (only under ~15 fps, never below 75%).
+- Side text stays crisp: story text only fades (no sub-pixel sliding) so it no longer looks blurry while scrolling.
+Files: assets/phone3d.js (deploy with script.js), script.js, styles.css, index.html (hint text).

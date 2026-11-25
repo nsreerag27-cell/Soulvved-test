@@ -1,0 +1,9 @@
+MOONFALL V7  (built on Moonfall V6)
+===================================
+Loading screen revised:
+  - REMOVED: the coin, the slot graphic, the INSERT COIN label, the grid background and the spotlight/glow (GenZ and Dark are now solid colour;
+    Light is plain white).
+  - NEW "coin-slot" style transition BETWEEN the words: a slot-machine reel. Each word spins up from below inside a soft window (blurred), snaps into place
+    with a tiny bounce, holds, then spins out the top; the next word follows immediately.
+  - Unchanged: 12 words in the agreed order, font style and size, fixed ~5 s timeline (4.4 s words + 0.55 s wipe), themes for Light/Dark/GenZ, progress bar,
+    runs on load/reload and when GenZ is toggled on, never ends early.

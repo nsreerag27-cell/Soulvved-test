@@ -1,0 +1,20 @@
+MOONFALL V2  (built on Moonfall V1)
+===================================
+New shared pages (same for Light, Dark and GenZ):
+  about.html, how-it-works.html, faq.html, safety-privacy.html,
+  blog/index.html + 3 starter articles in blog/
+  - Same design language as the Light/Dark home (fonts, colours, FAQ accordion design reused on faq.html).
+  - Own Light/Dark toggle (identical to the home toggle).
+  - Theme hand-off: links from the Light home carry ?m=light, links from Dark or GenZ carry ?m=dark, so the page opens in the
+    matching theme. Without ?m= the page uses the saved choice, else the system setting. Toggling on a page is saved.
+  - Content is placeholder copy written for now; replace with final copy (and legal review for safety-privacy).
+SEO (Light, Dark and the shared pages):
+  - Unique <title>, meta description, canonical (https://solvved.com/...), Open Graph + Twitter tags, favicon, social image (og-image.png).
+  - JSON-LD: Organization + WebSite + FAQPage (home), BreadcrumbList on all pages, Article on blog posts, FAQPage on faq.html.
+  - sitemap.xml, robots.txt, vercel.json (clean URLs like /about, long cache for /assets).
+  - Home: footer link row to the new pages (all modes) and a "Read all frequently asked questions" link under the FAQ button.
+  - Design, animations and sections of the Light/Dark home are unchanged.
+Other:
+  - Links to index.html#join open the waitlist dialog.
+  - Generator note: the pages are static HTML files; edit them directly.
+To do later: contact address in safety-privacy, real publish dates/authors for blog, privacy policy wording, GenZ page SEO (with the redesign).

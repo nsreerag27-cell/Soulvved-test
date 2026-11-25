@@ -1,0 +1,9 @@
+MOONFALL V104 - 18 Nov 2026
+- Section 1 (hero card deck): the Shortlist ★ button now bursts star emoji (⭐) instead of hearts. The Like ♥ button still bursts hearts.
+- Section 6 (Features switcher): "For prospects" -> "For myself", "For parents" -> "For my child".
+- "Be an early member" form:
+  - New Mobile number field with a country code dropdown (India +91 selected by default; 25 common countries).
+  - India: must be a valid 10-digit mobile (starts 6-9); a typed +91 / 91 / 0 prefix is removed. Other countries: 6-14 digits.
+  - Role dropdown now "For myself" / "For my child".
+  - On a valid submit the page fires `waitlist:submit` {name, email, phone (e.g. +919876543210), for: myself|child} for the future API. No API call yet.
+Note: Section 5's "I am looking for a partner / a parent" buttons are unchanged.

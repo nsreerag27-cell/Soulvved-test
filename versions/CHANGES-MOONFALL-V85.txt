@@ -1,0 +1,15 @@
+MOONFALL V85 (built on V84)
+Section 5 "Two logins. One subscription." — polished + interactive (Light/Dark; GenZ unchanged)
+- Layout fixes: icon tile aligned with the login tag (no longer sticks out), both cards level and equal height,
+  lead no longer says "Hover a card to explore", compact pill on phones instead of a floating circle.
+- Brand colours only: prospect card light violet -> violet, parent card violet -> indigo (top strip, icon, checks).
+- "I am looking for a partner / a parent": the matching card steps forward with a "You" badge; CTA becomes
+  "Join early as a prospect / parent".
+- Shared items ("See what your parents liked and shortlisted" / "Like and shortlist for your child"): hover lights both;
+  tap sends a heart through the plan to the other login and counts "N picks seen by both".
+- Plan circle: smooth satin-metal finish with a slow glint, flips every 3 s between "1 plan · 2 logins · 1 shared shortlist"
+  and "Both included — one payment covers you and your parents. Nobody pays twice." (pauses on hover / off screen /
+  background tab; tap flips too). Two staggered ripple rings.
+- Each card ends with "Included in the same plan"; soft pointer spotlight on desktop.
+Files: index.html (section 5 markup), styles.css (Section 5 block at the end), script.js (Section 5 block).
+Note: the "Rework" lens redesign (section5-lens-prototype.html) is still parked separately.

@@ -1,0 +1,8 @@
+V92 (built on V91) - one heading + label style across the site (Normal Light/Dark; GenZ untouched)
+- Section headings: Poppins 800, tight tracking, one accent phrase in the violet gradient
+  (Light: #2E1A8C > #5B4BFF > #8A7DFF, Dark: #B9B1FF > #8A7DFF > white). Class .gt.
+  Home: story sections, Two logins, Features (incl. the prospects/parents switch), Shape modern matchmaking, FAQ.
+  Inner pages (About, How it works, FAQ, Safety & privacy): page title accent + "Be an early member" bar.
+- Labels: uppercase, tracked, pill (home .tag / #n7 .eye, inner .eyebrow). New short labels "Features" and "FAQ".
+- Files: styles.css, pages.css (appended), index.html, script.js (features heading uses innerHTML), about/faq/how-it-works/safety-privacy.html.
+- The hand-and-phone idea was dropped (prototypes stay in outputs, not in the site).

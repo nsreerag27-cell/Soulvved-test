@@ -1,0 +1,73 @@
+MOONFALL V116 · built on V115 · 22 Nov 2026 · PROTOTYPE FOR APPROVAL
+GenZ mode gets a new layout in the manager's section order, the GenZ version of his copy, and the
+V115 motion language (smooth scroll, letter reveals, wipes, menu, pinned gallery and more).
+Kept as they were: GenZ fonts, letter hover jerk, colours, grid background, the hero chat window
+(with its stickers and ticker), the chai rant booth, the sticky notes wall and the music player.
+Light mode, Dark mode, the loader, both toggles and the SEO pages are unchanged.
+
+HOW IT'S BUILT
+- Two new files: genz.css (layout + design) and genz.js (motion), no libraries.
+  genz.js switches on only while GenZ is on (body.gx) and removes everything it added when you leave GenZ.
+- genz.js loads before light.js so the two never fight when you switch modes.
+- GenZ's old wheel inertia steps aside while the new smooth scroll runs. The logo, story dots and
+  anchor links now glide through the new scroll.
+
+NEW GENZ ORDER (copy from the manager's GenZ brief)
+ 1 Hero: "Matrimony, but make it make sense" / "You pick. The fam blesses." / lead / "Get in early" +
+   "Wait, how does it work?" / stats "2 logins. 1 plan. 0 guesswork." (count up after the loader).
+   The chat window, stickers and ticker on the right are untouched.
+ 2 Why we built it: paper card with tape, three sticker chips, "Read our story".
+   No GenZ copy for this in the brief, so it uses the Normal-mode words (FLAG).
+ 3 Two worlds: "Two apps. Both kinda mid." biodata route vs swipe route, "So we merged the group chats."
+ 4 Your vibe: "First question: how serious are we?" three selectable vibe cards.
+ 5 How it works: "From hi to fam meet. Four steps." On desktop the four step cards slide sideways
+   while the section is pinned; on tablets and phones they stack.
+ 6 For parents: "Two logins. One family group chat energy." two login cards, "Free to use. That's it."
+ 7 Safety: "Built to filter out the ick." four cards on a yellow section.
+   A scroll-speed marquee follows: You pick ✦ The fam blesses ✦ Families meet ✦ No surprise rishta ambush.
+ 8 Your story: same pinned story stage and art, new lines (The spark / The ask / The forever),
+   "Start my story" button.
+ 9 Invite (hidden until launch, same switch as Normal: FLAGS.invite or ?invite=1):
+   "Know someone whose mom is "just asking"?" / ₹250 / "Share my code".
+10 Rant booth: "The rant booth is open." / "Spill. It's anonymous. We read everything." /
+   new "Spill the tea" button (tips the glass, same as tapping it). The "05 /" label is removed.
+   Hot takes title: "Hot takes from the booth". The chai and notes features themselves are unchanged.
+11 FAQ: the six GenZ questions with the same answers as Normal mode.
+   No GenZ heading in the brief, so it keeps "Questions families ask" (FLAG).
+12 Footer CTA (GenZ only): "Find your person. Bring the whole fam." / "Get in before your cousins do." /
+   "Get in early".
+- Waitlist in GenZ: the "For myself / For my child" dropdown is replaced by the same radio toggle as
+  Normal mode, labelled "I'm looking / I'm the parent". Success line: "You're in. We'll ping you before launch."
+- Header and dialog buttons read "Get in early" in GenZ, and go back to "Be an early member" outside it.
+
+MOTION (desktop with a mouse unless noted)
+- Smooth wheel scroll (lerp .1), headings slant with scroll speed.
+- Headings: letters rise in one after another as they scroll in (all screen sizes); the hover jerk still works.
+- Cards and buttons slide up in order; each section opens from a rounded inset as it arrives.
+- Giant outlined chapter number behind each section, "02 — Why we built it" eyebrows in Instrument Serif.
+- "Next up" bar at the end of each section: yellow underline sweep, then a yellow or violet wipe with a
+  chapter title card. The same wipe is used by the full-screen Menu and "Wait, how does it work?".
+- Header: chapter counter (01 / 10), Menu button with a full-screen grid menu, yellow progress bar.
+- Side index: one square per chapter, the name shows on hover (hidden on phones).
+- Hero shrinks slightly as you scroll away; "Scroll, bestie" cue.
+- Custom cursor: yellow on dark sections, black on paper/yellow; it grows with a label on buttons
+  (Join, How, Next, Read, Spill). Buttons lean toward the pointer.
+- Reduced-motion users get the new layout with no motion.
+
+FLAGS FOR YOU
+- Why-we-built teaser and FAQ heading use Normal-mode words (no GenZ copy given).
+- The hero chat still says "Shortlist shared" (you asked to keep the chat as is; the manager wanted
+  the shared-shortlist claim only on Our Story).
+- faq.html and how-it-works.html still carry old wording (unchanged).
+
+FILES
+- New: genz.css, genz.js, CHANGES-MOONFALL-V116.txt
+- Changed: index.html (#gm markup, footer GenZ line, waitlist toggle, version tags),
+  script.js (GenZ FAQ, invite button, waitlist "for" value, scroll handoff, heading labels).
+
+TESTED
+- 1440, 820 and 390 px: no sideways overflow, no console errors.
+- Wheel to the bottom and back, PageDown, Menu jump, Next bar, side dots, "how does it work" link.
+- GenZ waitlist submit sends for: myself/child as before.
+- Spill button tips the chai glass. Invite shows with ?invite=1.
+- GenZ → Light → GenZ → Dark: nothing left behind; Light mode scrolling unchanged.

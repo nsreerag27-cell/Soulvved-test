@@ -1,0 +1,18 @@
+MOONFALL V80 - GenZ: your rant becomes a sticky note
+
+Replaces the 5-second "Tea served. Thank you!" note after a rant is sent (approved prototype: genz-rant-note-prototype.html).
+1. After "Serve it hot", the visitor's own rant flies up from the chai as a sticky note (random note colour and handwriting
+   from the Hot Takes set) and sticks to the screen. It stays until the visitor presses the X (or Esc).
+   Long rants scroll inside the note.
+2. On close, the note is blown off the screen with the same paper flight as Hot Takes notes.
+3. 1.5 s later the thank-you pop-up appears (wording B):
+     "Rant received. Thank you!"
+     "We take every rant seriously. Our team reads each one, and if we love yours, it goes up in Hot Takes."
+   It closes on "Got it", on Esc, or by itself after 8 s (progress bar along the bottom).
+4. Only after the pop-up closes, the chai drains and the glass stands up again.
+
+Files: assets/notes.js (NOTES.rant + pop-up), assets/chai.js and assets/chai2d.js (call NOTES.rant instead of the 5 s
+note; if the notes script did not load, the old 5 s note is still used), styles.css (.rthx pop-up styles).
+Works with the 3D glass and the 2D fallback, desktop and phone. Reduced-motion visitors: no flight animations.
+The chai:submit event (for the future POST /rants) still fires at the moment of sending, unchanged.
+Also: script.js - if assets/chai.js fails to download, the 2D glass (chai2d.js) now loads instead of leaving the section empty.

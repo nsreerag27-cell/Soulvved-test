@@ -1,0 +1,7 @@
+MOONFALL V5  (built on Moonfall V4)
+===================================
+Footer returned to the V3 design with one addition kept from V4:
+  - KEPT: the two V shapes from the logo slide together into the W as the footer rises (and wiggle on hover).
+  - REMOVED: the giant "Solvved" wordmark and all letter/spotlight/magnetic-button/underline interactions, and ft.js.
+  - Spacing above the bottom bar adjusted now the wordmark is gone.
+  - The wordmark can be revisited for GenZ mode later.

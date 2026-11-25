@@ -1,0 +1,6 @@
+MOONFALL V34 (on top of V33)
+- Pixel font (Silkscreen) removed. All small labels now use editorial italic (Instrument Serif italic, loaded from Google Fonts):
+  section tags (01 / the spark ... 05 / the rant booth), hero tag, button tags, ticker, story HUD, music player title, footer labels and "back to top".
+- Wording is unchanged in the HTML. Display is lowercase to suit the italic style.
+- Sizes raised a little (serif italic reads smaller); wide letter-spacing removed.
+- Decoration only: blinking block cursor after "YOUR TURN" removed; hero live-indicator square is now a round dot.

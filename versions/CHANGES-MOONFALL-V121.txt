@@ -1,0 +1,53 @@
+MOONFALL V121 · built on V120.2 · 24 Nov 2026 · APPROVED
+Optional name and email with a thought (Normal mode) or a rant (GenZ mode).
+
+WHAT CHANGED
+- Normal mode (Light and Dark), thoughts section: under the writing pad, "Add your name and email (optional)"
+  opens two fields (name, email) with the line "Your name and details will remain anonymous." (GenZ: "Your name & email stay anonymous. Zero tea traced back to you.")
+  The small line under the pad now reads "Always posted anonymously".
+- GenZ mode, rant booth: an "Add name & email" button next to "Serve it hot" opens a small card with the
+  same two fields, in the GenZ style.
+- Both are optional. If an email is typed, it must look like an email; otherwise sending stops and asks
+  to fix it or leave it empty.
+- The name and email are never shown: the floating thought cards, the "You · just now" card, the reader
+  and the sticky notes only use the text.
+- Sending: the text, name and email go to the backend together:
+    POST {API address}/rants   JSON {text, name, email, source: "thoughts" | "rant", mode, page, sent_at}
+  Nothing is sent until the backend address is set (window.SOLVVED_API). If a send fails, it is kept in the
+  browser and tried again on the next visit.
+
+NEEDS FROM THE BACKEND TEAM
+- The real address and path for saving thoughts/rants (assumed: /rants), and CORS allowed for the site.
+
+FILES
+- New: rant-contact.js, rant-contact.css. Changed: index.html (two new tags, the hint line, version).
+
+TESTED
+- Light, Dark and GenZ at 1440 px, Light at 390 px; a wrong email blocks sending; a valid one is sent with
+  the text (checked with a stand-in address); name and email appear nowhere on the page; no console errors.
+
+V121 (includes V120.1) · 24 Nov 2026 · WAITLIST CONNECTED TO THE BACKEND (change from the backend engineer)
+- The "Be an early member" form now sends name, email, phone (country code + number) and who it is for
+  (sent as profile_for, exactly "SELF" or "CHILD") to  POST https://api.soulvved.com/waitlist  (JSON).
+- While it sends the button reads "Joining…" and is locked. If the server answers with an error it shows
+  "We could not join the waitlist right now. Please try again."; if the server can't be reached it shows
+  "Could not connect to the server. Please try again in a moment."  The welcome message only appears after
+  the server accepts the sign-up.
+- Checks before sending are unchanged (name, email shape, 10-digit Indian mobile number).
+- The old "waitlist:submit" page event was removed (nothing used it).
+- Files: script.js (this handler only), index.html (script.js ?v=120.1).
+- Needs from the backend: the address api.soulvved.com confirmed (earlier notes say www.soulvved.com), and
+  CORS allowing the site (including the Vercel demo address).
+- Tested with a stand-in server (no real server contacted): empty name, bad email, bad phone (nothing sent),
+  server error, offline, and success (payload checked).
+- V120.2: profile_for is sent as exactly "SELF" (looking for a match) or "CHILD" (a parent), as the backend requires.
+- V121.1: profile_for goes back to "myself" / "child". The backend's own check (waitlist schema) only accepts those
+  two words; "SELF" / "CHILD" was rejected with "Joining option must be myself or child", which made every sign-up
+  fail with "We could not join the waitlist right now". Checked against the live backend without saving a record.
+  If the backend is later changed to SELF / CHILD, switch the line in script.js back.
+- Backend facts (from its schema/router files): phone must be + country code + 6-15 digits; name 1-80 characters;
+  a phone number already on the list returns 201 "You are already on the waitlist" (shown as Welcome);
+  409 means the phone is already stored. Error replies carry no CORS headers (ask the backend to add them).
+- V121.2 (25 Nov): backend schema changed to SELF / CHILD, so profile_for is sent as exactly "SELF" or "CHILD" again.
+  Note: on 25 Nov the RUNNING backend still answered "Joining option must be myself or child" (change not deployed yet);
+  sign-ups only work once the backend with SELF / CHILD is deployed.

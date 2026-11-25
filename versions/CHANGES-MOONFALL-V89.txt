@@ -1,0 +1,6 @@
+MOONFALL V89 (built on V88)
+- Light-mode footer now uses the same glow effect as Dark mode: a deep indigo base (#2E1A8C -> #22126E, top to bottom)
+  with a bright brand-violet (#5B4BFF) glow rising from the top centre, plus a faint lavender top edge.
+  (Before: a flat diagonal violet-to-indigo gradient with a barely visible white glow.)
+- Dark and GenZ footers unchanged.
+Files: styles.css (block at the end).

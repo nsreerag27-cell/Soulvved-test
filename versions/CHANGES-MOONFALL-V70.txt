@@ -1,0 +1,15 @@
+MOONFALL V70
+GenZ Mode switch redesigned (only the switch changed; Light/Dark pages otherwise untouched)
+
+OFF  A soft-focus profile bubble (the person you see before a match) in a track with a travelling
+     aurora edge. Light page: violet + sky blue (pairs with the Dark Mode switch). Dark page: violet,
+     indigo, lilac. The word "GenZ >" with moving arrow, soft shimmer, small green online dot,
+     and a gentle nudge to the right every few seconds (as if asking to be swiped).
+ON   "Matched": yellow GenZ track with ink outline and hard violet shadow, two overlapping profiles,
+     red heart badge, and sparkles on the left of the track (replaces the heart).
+     Swiping turns the bubble into the matched profiles as the track fills yellow.
+Same size as the Dark Mode switch on desktop and phone. Drag, tap, flick, the "GenZ Mode" text label
+and Space/Enter all work. Reduced-motion users get no animation.
+
+Files: index.html (switch markup), styles.css (.sw block), script.js (one selector: .card -> .mc).
+Note: the matched-profiles element is named .mc because the site already has a generic .card style.

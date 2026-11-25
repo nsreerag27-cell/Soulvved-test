@@ -1,0 +1,7 @@
+MOONFALL V88 (built on V86; V87 = softer-spotlight experiment, archived and NOT included)
+Light mode only (Dark and GenZ unchanged):
+- Mouse spotlight and big background glows swapped strength.
+  * Mouse spotlight: 34% -> 16% violet (#8A7DFF), same size and movement.
+  * Background glows (.b1/.b2/.b3): pale lavender at about 12-19% -> brand violet #8A7DFF at 34% / 22% / 32%.
+  Result: the page carries the accent colour as it scrolls; the spotlight is a gentle hint instead of a disc.
+Files: styles.css (block at the end).

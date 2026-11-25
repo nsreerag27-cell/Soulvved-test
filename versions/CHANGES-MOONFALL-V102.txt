@@ -1,0 +1,11 @@
+MOONFALL V102 - 18 Nov 2026
+Section 7 "Shape modern matchmaking" (Light/Dark only) redesigned from section7-floating-thoughts-prototype.html (approved).
+- Full-screen section: heading at the top, writing pad (one pill with Share button) at the bottom centre.
+- Thought cards float slowly upward in three depths (far blurred, near sharp); they fade behind the heading and the pad.
+- Hover/focus a card: it stops and lifts, others dim. Click: opens a reader with Prev/Next (arrow keys work).
+- Mouse movement shifts cards by depth (desktop only). Typing makes nearby cards drift aside.
+- Share (or Enter): words lift off, then come back as a "You · just now" card that floats up with the others; "Heard. Thank you." line.
+- Still fires `thoughts:submit` {text} for the future API. Card texts are placeholders until the API serves approved thoughts.
+- Phones: fewer cards, two columns, no mouse effect. Reduced motion: cards stay still.
+Files: index.html (#n7 markup), styles.css (old #n7 block replaced; #n7 removed from content-visibility rule), script.js (old Section 8 script replaced).
+Tested: Light, Dark, phone 390px, GenZ (section hidden), no new console errors.

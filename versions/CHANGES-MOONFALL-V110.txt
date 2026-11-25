@@ -1,0 +1,3 @@
+MOONFALL V110  (18 Nov 2026)
+- Section 1 bursts: back to the page's own themed (violet) heart and star glyphs instead of emoji.
+  Heart button -> themed hearts, star button -> themed stars.

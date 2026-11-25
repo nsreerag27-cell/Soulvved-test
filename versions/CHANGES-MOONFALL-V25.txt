@@ -1,0 +1,1 @@
+Moonfall V25 (from V24): hero chat window restyled like a WhatsApp group chat, same theme: header (back arrow, group avatar, name, member list, menu), doodle wallpaper, bubbles with tails, pink sender names, time stamps with double ticks, centred notice pill, rounded message bar with send button. Self-typing chat, stickers and everything else unchanged.

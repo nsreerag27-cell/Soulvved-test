@@ -1,0 +1,11 @@
+MOONFALL V28
+- Section 3 (GenZ) now uses your uploaded, already-themed illustration as is (no recolouring).
+- Removed the small corner sparkle mark from the image; resized to 560 px wide, 64-colour PNG (66 KB) at assets/proposal.png.
+- Section 3 card background changed from #ffd23f to #f9c62b so it blends with the illustration's own yellow (no visible seam).
+- Nothing else changed. Light and Dark modes untouched.
+
+V28 update: Section 4 (GenZ) now uses your uploaded ring illustration as is.
+- New file assets/rings.png (700 px wide, 64 colours, 82 KB). Removed the small corner sparkle mark.
+- Card background changed from #7ff0b0 to #80e6b0 to match the image's own green.
+- Image sits low in the card so the cropped bottom of the right ring is hidden behind the caption card.
+- The old canvas-drawn rings are removed from script.js.

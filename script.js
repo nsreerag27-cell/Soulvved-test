@@ -13,20 +13,86 @@ const FH=A.map((a,i)=>`<div class="q${i?'':' open'}"><button aria-expanded="${!i
 $$('#faq2 .q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains('open');$$('#faq2 .q').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}});
 const d=$('#dlg');$$('[data-join]').forEach(b=>b.onclick=()=>{$('#fm').hidden=false;$('#ok').hidden=true;$('#fs').hidden=true;d.showModal()});
 $('#cl').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()};
-$('#f').onsubmit=e=>{e.preventDefault();const f=e.target,nm=f.n.value.trim().replace(/\s+/g,' '),em=f.e.value.trim(),fs=$('#fs');
- const cc=f.cc.value,ph=f.p.value.replace(/[\s\-()]/g,'').replace(cc==='+91'?/^(\+?91|0)(?=\d{10}$)/:/^0+/,''),okp=cc==='+91'?/^[6-9]\d{9}$/.test(ph):/^\d{6,14}$/.test(ph);
- const bad=!nm?'Please enter your name.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Please enter a valid email address.':!okp?(cc==='+91'?'Please enter a valid 10-digit mobile number.':'Please enter a valid mobile number.'):'';
- if(bad){fs.textContent=bad;fs.hidden=false;(!nm?f.n:bad.includes('email')?f.e:f.p).focus();return}
- /* the future waitlist API gets: name, email, phone (cc + number), for (myself | child) */
- document.dispatchEvent(new CustomEvent('waitlist:submit',{detail:{name:nm,email:em,phone:cc+ph,for:f.r.value}}));
- window.svEvent&&svEvent('generate_lead',{method:'early_member'});fs.hidden=true;$('#okt').textContent='Welcome, '+nm.split(' ')[0]+'!';$('#fm').hidden=true;$('#ok').hidden=false};
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target;
+  const nm = f.n.value.trim().replace(/\s+/g, ' ');
+  const em = f.e.value.trim();
+  const fs = $('#fs');
+
+  const cc = f.cc.value;
+  const ph = f.p.value
+    .replace(/[\s\-()]/g, '')
+    .replace(cc === '+91' ? /^(\+?91|0)(?=\d{10}$)/ : /^0+/, '');
+
+  const okp = cc === '+91'
+    ? /^[6-9]\d{9}$/.test(ph)
+    : /^\d{6,14}$/.test(ph);
+
+  const bad = !nm
+    ? 'Please enter your name.'
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)
+      ? 'Please enter a valid email address.'
+      : !okp
+        ? (cc === '+91'
+            ? 'Please enter a valid 10-digit mobile number.'
+            : 'Please enter a valid mobile number.')
+        : '';
+
+  if (bad) {
+    fs.textContent = bad;
+    fs.hidden = false;
+    (!nm ? f.n : bad.includes('email') ? f.e : f.p).focus();
+    return;
+  }
+
+  const btn = f.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Joining…';
+  fs.hidden = true;
+
+  try {
+    const response = await fetch('https://api.soulvved.com/waitlist', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: nm,
+        email: em,
+        phone: cc + ph,
+        profile_for: f.r.value === 'child' ? 'CHILD' : 'SELF'
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('We could not join the waitlist right now. Please try again.');
+    }
+
+    window.svEvent && svEvent('generate_lead', {
+      method: 'early_member'
+    });
+
+    $('#okt').textContent = 'Welcome, ' + nm.split(' ')[0] + '!';
+    $('#fm').hidden = true;
+    $('#ok').hidden = false;
+  } catch (err) {
+    fs.textContent = err instanceof TypeError
+      ? 'Could not connect to the server. Please try again in a moment.'
+      : err.message;
+    fs.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Join the waitlist';
+  }
+};
 
 /* ---- Loading screen (Moonfall V6) ----
    The words, coin and wipe are a pure CSS timeline that starts at first paint (see the markup right after #gload),
    so it ALWAYS runs its full ~5 s, even if the page is ready sooner. JS only cleans up afterwards and re-starts it when GenZ is toggled on. */
 const gLoad=$('#gload'),hEl=document.documentElement;
 let gRun=hEl.classList.contains('gzl');                              // true when the page was opened with the loader already running
-let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src='assets/phone3d.js';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
+let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src='assets/phone3d.js?v=123';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
 function gEnd(){document.documentElement.classList.add('lo');if(!B.classList.contains('genz'))loadP3();if(!gRun)return;gRun=false;hEl.classList.remove('gzl');B.classList.remove('gzl-on');if(gLoad)gLoad.classList.remove('run')}   // unlock scrolling, hide the loader
 /* The loader is a CSS timeline (words speed up, then slow down, then the logo holds). The heavy work (3D chai, notes, phone 3D) starts while the words slow down; the wipe only starts once the logo has been shown for 1 s AND that work is done (hard cap 10 s). */
 window.__warm=window.__warm||[];

@@ -1,0 +1,80 @@
+MOONFALL V120 · built on V119 · 23 Nov 2026 · APPROVED
+New Light mode for the home page ("Dawn") and a rebuilt Our Story page in the same look.
+Dark mode and GenZ mode on the home page, the loader, both toggles, the waitlist, the SEO pages and the
+home page wording are unchanged.
+
+INSPIRATION (chosen by the user)
+- landonorris.com: one section stays put while the next slides over it, a fanned deck of photo cards,
+  a sentence that fills in word by word as you scroll, big moving words, contour lines.
+- Dusk template: night-indigo panels, floating pill header, the phone beside the steps with a huge faint
+  number behind it, rounded FAQ rows, the night-sky footer with a giant faint wordmark.
+
+HOME PAGE · LIGHT MODE
+- Colour: lavender "dawn" page instead of white; night-indigo panels for How it works, the thoughts section
+  and the footer. One background runs behind the whole page (no seams between sections): soft glows that
+  drift with the scroll and faint contour lines that bend smoothly around the mouse.
+- Font: Mona Sans. Header: floating glass pill.
+- Hero: dawn sky with soft glows and slow clouds (no stars, nothing follows the mouse); big bold headline
+  that rises line by line; the profile cards now look like the real app (full photo, photo bars, verified
+  tick, intent badge, glass chips). As you scroll on, the hero stays put, the two headline lines slide
+  apart, the card lifts away and the "Why we built it" invitation card rises into place.
+- Two worlds: the cards swing together and the gold knot ties; the closing line fills in word by word.
+- Your intent: three options on one line; choosing one slides the bead.
+- How it works: night panel that slides over the section before it; 3D phone kept; huge faint 01-04.
+- For parents: pill switch, white cards.
+- Safe by design: four cards, each with a small piece of the app (first-call plan, number warning,
+  checked link, Report / Block).
+- Your story: three photo cards that fan out as you scroll in.
+- Moving words: two rows going opposite ways ("Your choice / Their blessing", "Two families / One yes").
+- Thoughts (rant booth): night sky, the thoughts float as glass cards. FAQ: rounded rows.
+- Footer: night sky, giant faint "Soulvved" that rises as the footer comes in.
+- Smooth scrolling: mouse wheel and keyboard (arrows, Space, Page Up/Down, Home/End) glide; trackpads and
+  phones keep their own scrolling. Slide-over effects are desktop and tablet only.
+- The Invite & earn section is now properly hidden in Light mode (see "Still open").
+
+OUR STORY PAGE (Light and Dark)
+- Same look as the home page Light mode, with the manager's exact copy and section order:
+  1 You're invited: envelope opens on screen and the invitation card comes out; tap / Enter / Space replays it.
+  2 Our story: the two big lines fill in word by word; balloon "26".
+  3 What's in a name?: SOUL and WEDDING slide together, the logo's two V's join, "solved ✓", mission card.
+  4 The old way: night panel; funnel drawing with dots falling through; the seven problems as cards.
+  5 The WhatsApp chain: runs sideways as you scroll on desktop, the line getting messier, then
+    "with Soulvved: one shared shortlist" with a shortlist card. Zig-zag list on phones.
+  6 The Soulvved way: six features. 7 Ready to begin? + button to the waitlist.
+- Doodles kept as the manager asked, redrawn as clean, even-weight line drawings that draw themselves.
+- Dark mode: same layout in night colours.
+- Differs from the manager's brief: a scrolling story instead of a grid of invitation cards, and clean
+  lines instead of hand-drawn fonts and wobbly doodles.
+
+STILL OPEN
+- PHOTOS ARE PLACEHOLDERS from Unsplash (free licence), loaded from Unsplash's servers: the three hero
+  profiles, the three story cards, the shortlist on Our Story (the name "Diya, 25, Architect" is made up).
+  Replace with our own photos saved in assets/ before going public.
+- Invite & earn shows in Dark mode although it should be hidden until launch (a V119 bug: the general
+  section style overrides "hidden").
+
+TESTED
+- 1440, 820 and 390 px, no sideways scroll; Light → Dark → Light → GenZ → Light switching; Dark and GenZ
+  look as in V119; Our Story in Light and Dark; mouse-wheel and keyboard gliding (checked by the user).
+- No new console errors (the 4 missing screens/*.png were already missing).
+
+FILES
+- New: lv.css, lv.js.
+- Changed: index.html (Mona Sans font link, lv.css + lv.js tags, ?v=120 on all CSS/JS, version meta),
+  our-story.html, our-story.css, our-story.js (rebuilt).
+
+V120.1 · 24 Nov 2026 · WAITLIST CONNECTED TO THE BACKEND (change from the backend engineer)
+- The "Be an early member" form now sends name, email, phone (country code + number) and who it is for
+  (sent as profile_for, exactly "SELF" or "CHILD") to  POST https://api.soulvved.com/waitlist  (JSON).
+- While it sends the button reads "Joining…" and is locked. If the server answers with an error it shows
+  "We could not join the waitlist right now. Please try again."; if the server can't be reached it shows
+  "Could not connect to the server. Please try again in a moment."  The welcome message only appears after
+  the server accepts the sign-up.
+- Checks before sending are unchanged (name, email shape, 10-digit Indian mobile number).
+- The old "waitlist:submit" page event was removed (nothing used it).
+- Files: script.js (this handler only), index.html (script.js ?v=120.1).
+- Needs from the backend: the address api.soulvved.com confirmed (earlier notes say www.soulvved.com), and
+  CORS allowing the site (including the Vercel demo address).
+- Tested with a stand-in server (no real server contacted): empty name, bad email, bad phone (nothing sent),
+  server error, offline, and success (payload checked).
+- V120.2: profile_for is sent as exactly "SELF" (looking for a match) or "CHILD" (a parent), as the backend requires.

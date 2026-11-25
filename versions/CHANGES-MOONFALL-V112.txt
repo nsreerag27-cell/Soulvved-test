@@ -1,0 +1,24 @@
+MOONFALL V112  (18 Nov 2026) · Responsive pass, Normal mode (Light + Dark), home page
+
+New file: responsive.css (loaded after styles.css). Mobile-first: base = phones (<640px),
+@media(min-width:640px) = tablet, @media(min-width:1024px) = desktop. Scoped to body:not(.genz).
+
+1. Mobile navigation (<768px): logo · "Be an early member" · 48px menu button.
+   The menu panel holds the Dark Mode and GenZ Mode toggles, links (How it works, FAQ, Blog, About,
+   Safety & privacy) and the join button. Accessible: aria-expanded/aria-controls, focus moves into the
+   panel, Esc / tap outside / link tap closes it, focus returns to the button, Tab stays inside.
+   The toggles physically move into the panel on phones and back into the bar on wider screens.
+   Switching to GenZ from the menu closes it and restores the GenZ header.
+2. Touch targets >= 48x48px everywhere on the page: nav button and toggles, section dots (tap area
+   48px, dot still small; dots hidden on phones where the top progress line shows position), hero
+   ghost link, hero card buttons (compensated for the scaled-down card scene on phones), Section 5/6
+   switch buttons, thoughts Share button, FAQ "read all" link, footer links, back-to-top, form fields.
+3. Fluid type: hero h1 uses clamp(2.25rem … 4.25rem); lead text and footer heading use clamp too.
+4. Media: img/video max-width:100%; height:auto; page never scrolls sideways (checked 360–1280px).
+5. Footer: stacked on phones (2 link columns), two-column layout from 640px.
+6. FAQ "?" marks sized per breakpoint (no longer overlap the first question on tablets).
+7. Section 2 chip no longer clipped at 861–1199px widths.
+8. Phones: sections get less top padding now that the header is one row.
+
+Desktop (>=1024px) look unchanged. GenZ mode untouched.
+Not yet done: the separate pages (about, faq, how-it-works, safety-privacy, blog) and GenZ mode.

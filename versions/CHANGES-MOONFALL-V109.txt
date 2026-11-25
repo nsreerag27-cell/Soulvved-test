@@ -1,0 +1,4 @@
+MOONFALL V109  (18 Nov 2026)
+- "?" marks (Light + Dark): layered depth effect removed. Back to the flat look of V107 (same size, same float),
+  keeping the gradient, the lighter weight (600) and 10% dimmer brightness. GenZ untouched.
+- Section 1: pressing the heart button now bursts red heart emoji (previously a violet text heart).

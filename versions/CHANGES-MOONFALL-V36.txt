@@ -1,0 +1,12 @@
+MOONFALL V36 (on top of V35)
+GenZ section 5 "Spill the tea" is now the interactive chai feature.
+- Cartoon chai glass (fluted cutting-chai shape, foam, glass tint, per your references) stands on the left edge. "Tap the glass" hint above it.
+- Tap: the glass tips with real rigid-body physics (gravity, floor contact, friction, bounce). Chai pours out only when the glass geometry
+  says it must (the liquid surface stays level and spills over the lowest lip). Drops fall, splash and send real waves across the pool.
+- The chai pool (cartoon: foam line, bubbles, outline) rises to half the section; the tipped glass floats on it. Then the pool becomes the
+  text field (500 characters, counter, "Anonymous · no name, no email", "Serve it hot").
+- Submit: thank-you card stays 5 seconds with a draining bar, then the chai drains and the glass stands up again, ready for the next one.
+- Short text shows "Write a little more first". Keyboard users can Tab to the glass and press Enter. Reduced motion: the spilled state
+  appears instantly with no animation. Nothing is stored: API_BASE in script.js is empty (demo). Set it to enable POST {text} to <API_BASE>/tea.
+- Label changed to "05 / Spill the tea"; supporting line updated. Heading and placeholder unchanged (you'll reword later).
+- Light and Dark modes untouched.

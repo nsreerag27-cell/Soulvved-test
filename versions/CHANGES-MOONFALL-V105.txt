@@ -1,0 +1,24 @@
+MOONFALL V105  (18 Nov 2026)
+
+1. GenZ music player replaced
+   - 6 royalty-free songs (Pixabay licence) in assets/music/ (re-encoded to 96 kbps mp3, ~9 MB total).
+   - Previous / play-pause / next + seek bar with time (jump to any part of a song).
+   - Endless: random order, reshuffled when used up, never repeats the song just played.
+   - Speed: nothing downloads until the first press; one song streams at a time; the next song is
+     fetched ~20 s before the end so there is no gap. Leaving GenZ mode pauses the music.
+   - To add songs: put the mp3 in assets/music/ and add a line to TRACKS in script.js
+     (use a NEW file name for a replaced song, assets are cached for a year).
+   - Titles/artists: Serendipity (PurrpleCat), Japanese Style Piano (PianoCafe Kumi),
+     Analog Dream + Energy Catcher (EugeneMyers), Sneaky Quirky (Starostin), Metalize (Strawberry Candy).
+     Keep each song's Pixabay licence page link on file.
+   - Old synthesized lofi code removed.
+
+2. Footer V (light + dark)
+   - Scales with the screen (84-132 px), halves lean toward the pointer, nudge together when it is
+     near, spring apart on a tap/click. Respects reduced-motion.
+
+3. Thoughts pad (Section 7): thank-you state
+   - After Share, the words still lift off, then the text field turns into a thank-you card:
+     beating heart (tilts with the pointer, tap for a burst of hearts), "Thank you" letters that
+     bounce, "Our team will go through your message.", and a "Write another" button.
+   - It stays that way until the visitor taps "Write another" (no timer).

@@ -1,0 +1,1 @@
+Moonfall V17: GenZ story scroll length cut from 3.7 to 2.0 screens and dead hold zones shortened, so each scene change starts right after the previous scene is shown (no double-scroll).

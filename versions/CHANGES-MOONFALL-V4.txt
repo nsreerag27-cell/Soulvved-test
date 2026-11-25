@@ -1,0 +1,9 @@
+MOONFALL V4  (built on Moonfall V3)
+===================================
+Interactive footer (home Light/Dark/GenZ + shared pages). New file: ft.js (shared), styles in styles.css and pages.css.
+  - Giant wordmark "Solvved" now uses the logo's own typeface: Poppins ExtraBold (800), as in the logo SVG (#lg symbol).
+    Each letter is its own element: letters rise, grow and glow as the pointer approaches; tapping/clicking a letter jelly-bounces;
+    on touch screens the letters shimmer gently on their own.
+  - A soft spotlight follows the pointer over the footer; the "Be an early member" button is magnetic; footer links get an animated underline.
+  - Brand animation: the two V shapes from the logo slide together into the W as the footer rises into view, and wiggle on hover.
+  - Respects prefers-reduced-motion. Updates are throttled to one per animation frame and only run while the footer is on screen.

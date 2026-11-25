@@ -1,0 +1,14 @@
+MOONFALL V74 - coming back to the tab is faster
+
+Problem: after switching tabs/apps, the page took long to appear again.
+Findings (measured): the 3D phone (Light/Dark) re-rendered every frame at full resolution and kept the main thread busy
+(back-to-back long tasks). If the browser dropped the WebGL context while the tab was in the background, the phone was
+switched to the fallback for good.
+
+assets/phone3d.js
+- Render loop stops while the tab is hidden and restarts on visibilitychange.
+- Frame rate capped at ~30 fps on every device (before: only on touch devices).
+- Pixel ratio cap lowered (desktop 2 -> 1.5, phone 1.75 -> 1.25).
+- WebGL context loss no longer ends in the permanent fallback: the phone is restored on webglcontextrestored
+  (tested with a forced loss and restore).
+Nothing else changed.

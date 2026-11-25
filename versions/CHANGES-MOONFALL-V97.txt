@@ -1,0 +1,5 @@
+V97 (built on V96) - header back in Light mode, with no visible edge
+- The header is a soft frosted wash (near-white, 14px blur) that fades to nothing below it. At the top of the page you see
+  only the logo, toggles and "Be an early member" on the page background; when you scroll, content fades out under it
+  instead of colliding with the links. No bar, border or shadow.
+- Light only (Dark and GenZ headers unchanged). Home (styles.css) and inner pages (pages.css).

@@ -1,0 +1,3 @@
+V94 (built on V93) - Light background gradient softened
+- Page now goes from almost white at the top slowly to lavender at the bottom (#FDFCFF > #F4F2FF > #E8E4FF > #DCD7FF).
+  The deeper brand-violet bottom of V93 is gone. Light nets, glows and spotlight unchanged. styles.css + pages.css only.

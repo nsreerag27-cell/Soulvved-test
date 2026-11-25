@@ -1,0 +1,23 @@
+MOONFALL V9 - GenZ mode rebuilt (5 sections)
+
+NEW GENZ LOOK
+- Near-black page, cream "sheets" with black borders and violet hard shadows, yellow accents.
+- Fonts: Bricolage Grotesque (headings/body) + Silkscreen (pixel labels), loaded from Google Fonts.
+- Section 1  Hero "arcade start screen": letter-jitter headline, PRESS START button, a self-typing family-chat window
+  (Mom / You / Soulvved), 4 draggable meme stickers, click anywhere = pixel hearts, running ticker.
+- Sections 2-4  One pinned stage, 3 scenes. Scroll sweeps a scan line up the screen: old scene above, new scene
+  below, pixel rows of the art glitch-slice at the line, text swaps on the opposite side.
+    02 The spark  - pixel heart (art right, copy left)
+    03 The ask    - original pixel couple: boy on one knee with a ring box, girl in pink (art left, copy right)
+    04 The forever - two interlocking pixel wedding rings (art right, copy left, CTA button)
+  Art is drawn on one canvas from small pixel grids (no image files, no licence issue).
+- Section 5  Rant booth placeholder (chai glass goes here later).
+- Side dots, footer, music player, waitlist dialog and loader are kept, restyled to match.
+
+CLEAN-UP
+- Removed the old GenZ hero (two 3D phones), swipe story, pinned decks, kinetic list and FAQ block.
+- GenZ no longer loads any 3D: phone3d.js, its model files (phoneA/phoneB) and GenZ screens code removed;
+  Light/Dark phone untouched. 3D script is only fetched for Light/Dark visitors.
+- styles.css: about 151 KB -> about 65 KB (dead GenZ rules removed). Old fonts (Gaegu, Anybody, Outfit,
+  GenZ Display/Text), fonts/ and memes/ folders removed.
+- Light and Dark verified unchanged by pixel comparison against V8 (3 screen sizes, 5 scroll positions each).

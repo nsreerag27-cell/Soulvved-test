@@ -1,0 +1,10 @@
+MOONFALL V71
+GenZ Mode switch: Glow chase off state, centred and alive on state (only the switch changed)
+
+OFF  The word "GenZ" is replaced by three bold chevrons (>>>) that flare with a soft glow in turn,
+     shading from violet to sky blue (lighter on the Dark page). Profile bubble and aurora edge as V70.
+ON   The two matched profiles sit in the middle of the yellow track, level; the sparkles on the side are gone.
+     "Alive": the profiles bob gently in turn, the heart badge beats; on hover (desktop) they lean closer
+     and little hearts float up.
+Same size as the Dark Mode switch (desktop and phone). Drag, tap, flick, the "GenZ Mode" label and
+Space/Enter all work. Reduced-motion users get no animation. Only styles.css and index.html changed.

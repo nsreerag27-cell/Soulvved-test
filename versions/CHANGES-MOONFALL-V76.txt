@@ -1,0 +1,10 @@
+MOONFALL V76 - favicons from the supplied logo artwork
+
+- Light page uses the White theme logo (black letters); Dark page and GenZ page use the Dark theme logo (white letters).
+  The tab icon switches live when the visitor changes mode (script.js and pages.js), and on every inner page and blog page.
+  Before the script runs, the browser's own light/dark setting picks the icon, so there is no flash of the wrong one.
+- New files: favicon-light-32/48/192.png, favicon-dark-32/48/192.png, favicon.ico (16/32/48, light), favicon.png (light, 48),
+  apple-touch-icon.png (180x180, white-theme logo on white, because iOS does not allow transparent home-screen icons).
+- The artwork is the supplied 145x88 logo, centred on a transparent square with less empty padding than the original
+  220x220 canvas, so it stays readable at 16-32px.
+- og-image.png not changed.

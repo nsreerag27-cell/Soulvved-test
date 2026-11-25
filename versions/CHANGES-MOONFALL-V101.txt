@@ -1,0 +1,6 @@
+V101 (built on V100) - Light nets always fill the whole screen
+- Cause: the nets layer was only 25% larger than the screen but travelled 320-640 px, so after a while its edge slid into view
+  and the nets no longer reached the screen edges; the loop also jumped back at the end.
+- Fix: each layer is exactly one tile bigger than the screen and travels exactly one tile (70 s and 95 s, same speed as before),
+  so the screen is covered at every moment and the loop is seamless. The fade near the top now sits on a fixed wrapper.
+- Markup: <div class="lnw"><b></b><b></b></div> added inside .bg on every page; CSS in styles.css + pages.css. Light only.

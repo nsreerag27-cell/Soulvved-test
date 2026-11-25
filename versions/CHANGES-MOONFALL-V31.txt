@@ -1,0 +1,7 @@
+MOONFALL V31 (on top of V30)
+- Doodles now only in sections 2, 3 and 4. Section 5 (rant) and section 6 (footer) are doodle-free.
+- Restructured per card: one hero doodle, one supporting doodle, small sparkle accents; accent colour follows the card.
+  Section 2: curved arrow (swipe right), chat bubble, small heart, sparkles (cream + pink).
+  Section 3: sunburst star, laurel sprig, approval tick, sparkle (cream + yellow).
+  Section 4: camera (send photos), laurel sprig (reused), sparkles (cream + mint).
+- Removed the rings/gem/spiral/asterisk doodles (they repeated the illustrations or looked busy).

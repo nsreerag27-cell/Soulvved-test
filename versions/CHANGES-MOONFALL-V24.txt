@@ -1,0 +1,1 @@
+Moonfall V24 (from V23): chat window title is now 'Shaadi, Set, Go!'.

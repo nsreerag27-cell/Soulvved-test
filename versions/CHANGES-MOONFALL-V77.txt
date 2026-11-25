@@ -1,0 +1,10 @@
+MOONFALL V77 - logo check with the new artwork
+
+Checked every place the logo is shown, measured in the browser (target ratio 145:88 = 1.648):
+- Nav, Light / Dark / GenZ (desktop and phone), and all inner and blog pages: 1.648, no stretching.
+- Loader logo (light, dark and GenZ loader themes, desktop and phone): 1.648; the entry animation only scales evenly.
+- Phone back in the hero: was a separate hand-drawn SVG (8:5 box, font-dependent text) that did not match the real logo.
+  Replaced with the real artwork: new logo-phone.png (the dark-theme logo with the two violet parts recoloured to white
+  and light lilac so they show on the violet phone). Measured 1.648.
+- Removed the unused hidden nav SVG, the old SVG logo symbol and an empty SVG holder from index.html.
+Not changed: og-image.png (old blurry logo, overlaps tagline).

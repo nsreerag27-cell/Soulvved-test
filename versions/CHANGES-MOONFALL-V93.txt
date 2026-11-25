@@ -1,0 +1,7 @@
+V93 (built on V92) - Light mode background (Normal Light only; Dark and GenZ unchanged)
+- Sunlit surface: near-white top (soft sun glow), lavender through the middle, brand violet toward the bottom.
+- Light nets: two very soft, web-like light layers drifting at 70 s and 95 s; strongest in the middle/lower page, fading at the top.
+  Tile: assets/light-nets.png (106 KB, reused by both layers). Drawn on .bg::before/::after, transform-only animation.
+- Everything that existed stays on top: the three violet glows, the mouse spotlight, all section effects.
+- Home (styles.css) and inner pages incl. blog (pages.css). Paused during the loader and with reduced motion.
+- No light beams, no bubbles.

@@ -1,0 +1,24 @@
+MOONFALL V14 - Light/Dark restored + QA audit fixes
+
+LIGHT / DARK REGRESSION (my mistake in V9-V13, now fixed)
+- The V9 CSS clean-up deleted styles for class names that are only added by the 3D script (e.g. the phone canvas)
+  and by dynamically built classes (floating chips). Result: the 3D phone had the wrong size/alignment and the
+  floating chips lost their positions.
+- The purge is redone so that ONLY classes that existed solely in the old GenZ markup/code are removed.
+- Verified against V8 with computed styles of all 453 Light elements (top, scrolled, hover + click, Dark,
+  mobile, tablet): 0 differences, 3D phone ready with identical size and position.
+
+QA AUDIT FIXES (GenZ)
+- Story scenes 2 and 3 are now reachable by keyboard / screen readers / Ctrl+F (no more visibility:hidden);
+  tabbing to the scene-3 button scrolls to that scene.
+- Short and landscape screens: story text no longer overlaps the bar or nav (14 viewports re-tested);
+  landscape phones use the two-column layout; hero scales with screen height so the CTA is visible at 1366x600.
+- Waitlist form (all modes): whitespace-only names rejected, email checked, labels added, errors announced.
+- Chat window is no longer a live region (screen readers stay quiet); "PRESS START" blinks only its cursor.
+- <main> landmark for GenZ; GenZ switch has an accessible name; mobile nav label becomes screen-reader-only.
+- Canvas no longer reallocates on small resizes (phone URL bar); only on real size changes.
+- Custom wheel smoothing only for mouse wheels (not trackpads, not with reduced motion).
+- Contrast and size: inactive pips/dots lifted, side dots get a 24 px hit area, tiny pixel labels enlarged.
+- Stickers stay inside the hero; on touch they no longer block scrolling.
+Not changed: Google Fonts still load from Google (self-hosting needs the files); screens/screen-*.png 404s
+until you add your app screenshots.

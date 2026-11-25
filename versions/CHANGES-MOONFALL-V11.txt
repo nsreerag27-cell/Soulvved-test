@@ -1,0 +1,5 @@
+MOONFALL V11 - pixel art fixes
+- Section 4 (rings): the gold ring now has its own diamond, like the silver one, plus sparkles.
+- Section 3 (the ask): the scene is redrawn so it reads as a proposal at a glance: the boy is clearly on one knee,
+  holding up a big open ring box with a sparkling diamond ring, the girl gasps with both hands on her cheeks,
+  and a heart floats above her.

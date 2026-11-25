@@ -1,0 +1,6 @@
+MOONFALL V111  (18 Nov 2026)
+- Section 1: the heart and star bursts now use the same gradient shapes as the thank-you card
+  (violet gradient fill, soft glow) instead of text glyphs.
+- Section 7 thank-you card: the heart is replaced by the Soulvved logo (back V #2F1B8F, front V #5A4BFF).
+  Same motion: the two halves slide together when it appears, it beats, tilts with the pointer, and a tap
+  sends a burst (of small logos).

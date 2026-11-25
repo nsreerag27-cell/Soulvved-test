@@ -1495,3 +1495,6 @@ body.dark:not(.genz) .qm span{filter:brightness(.9) drop-shadow(0 8px 20px rgba(
 #n7 .ty .lv svg{width:100%;height:auto;display:block;overflow:visible}
 @media(max-width:560px){#n7 .ty .hr{width:64px;height:42px}#n7 .ty .hr svg{width:58px}}
 #n7 .ty .hr path{transform-box:fill-box;transform-origin:center}
+/* V122 · the deck holds more than three profiles: the ones beyond the third wait out of sight behind the stack */
+.n-pc[data-pos]:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]){transform:translate3d(32px,30px,-30px) rotate(5deg) scale(.9);filter:brightness(.85);opacity:0;pointer-events:none}
+.n-pc[data-pos]:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]):not([data-pos="3"]){visibility:hidden}

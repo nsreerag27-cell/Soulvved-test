@@ -1,0 +1,54 @@
+MOONFALL V115 · built on V114 · 22 Nov 2026 · PROTOTYPE FOR APPROVAL
+Light mode redesign using the sample portfolio's design, layout and motion as inspiration.
+Only Normal mode in Light theme changes. Dark mode, GenZ mode, the loader, both toggles, the waitlist,
+the SEO pages and all wording are unchanged. The hero profile cards, the 3D phone and the rant booth are kept.
+
+HOW IT'S BUILT
+- Two new files: light.css (design) and light.js (motion), no libraries. Everything is scoped to body.lx,
+  which light.js switches on only in Light mode. Switching to Dark or GenZ removes every change on the spot,
+  and switching back puts it back.
+- Colours are PLACEHOLDERS (to be chosen later): six tokens at the top of light.css
+  (--paper, --paper2, --ink, --dom, --acc, --tint). Change those six to repaint the whole Light mode.
+- Fonts: Barlow Condensed (big headings), JetBrains Mono (labels), DM Sans (body) from Google Fonts.
+
+WHAT'S NEW IN LIGHT MODE
+- Type: huge condensed uppercase headings, mono labels and counters, one coloured phrase per heading.
+- Header: chapter counter (01 / 10), Menu button with a two-bar icon, mono labels; the header turns light
+  over dark sections. Toggles and "Be an early member" stay where they were.
+- Full-screen menu: every section as a big link (text-roll hover), plus the site pages and a join button.
+  Escape closes it.
+- Right-edge chapter index (labels show on hover), 4 px progress bar.
+- Each section: giant outlined background number, eyebrow label with a short rule, a "Next chapter" bar at the
+  bottom. Clicking a Next bar or a menu link plays a wipe (alternating ink sweep / colour lift) with a big title
+  card of that section, then jumps there.
+- Scroll motion: smooth wheel scrolling, headings split into words that slide up, each section opens from a
+  rounded inset as it arrives, the hero shrinks slightly as you leave it, outlined numbers drift (parallax),
+  headings lean with scroll speed.
+- Hero: big condensed headline that slides in line by line after the loader, pill with a pinging dot,
+  solid + outline buttons, 2 / 1 / 0 counting up, scroll cue. Profile cards unchanged.
+- Two worlds: two bordered columns. Your intent: big numbered rows that fill on hover (still selectable).
+- How it works: 3D phone story kept, restyled steps and chips.
+- For parents: bordered cards, pill switch.
+- Safe by design: dark section with numbered rows that fill with the accent on hover.
+- Marquee between Safety and Story cards: giant outlined words ("Your choice", "Their blessing",
+  "Families meet") that speed up as you scroll.
+- Story cards: pinned sideways gallery on desktop, with a round Story / Grid view button.
+- Rant booth: floating thoughts and writing pad kept, new heading style.
+- FAQ: numbered rows that fill on hover. Footer: dark closing section with a huge heading.
+- Custom cursor (dot + ring, labels on buttons) and magnetic buttons on desktop; text-roll on buttons.
+
+PHONES AND TABLETS (up to 860 px)
+- No pinning, no custom cursor, no side index; stacked layouts; V113/V114 phone layouts kept underneath.
+
+ACCESSIBILITY AND SAFETY
+- With reduced motion: no smooth scroll, no pinning, nothing animates, everything shows.
+- Headings keep their full text for screen readers when split into words.
+- No sideways scrolling at 390, 820 or 1440 px; no script errors.
+
+FIX (same day)
+- Mouse-wheel scrolling was stuck at the top on desktop: the site's built-in smooth scroll fought the new
+  wheel smoothing. Light mode now turns the built-in one off and moves the page directly. Tested: wheel to the
+  bottom and back, Page Down, after the menu, after a Next-chapter wipe and after the waitlist.
+
+FILES CHANGED
+index.html (fonts link, light.css + light.js, ?v=115), light.css (new), light.js (new).

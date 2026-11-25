@@ -1,0 +1,1 @@
+Moonfall V26 (from V25): section 3 art now uses the supplied proposal illustration, recoloured to the card theme (pink kurta, violet skirt, mint suit, pink hearts, skin tones, black outline) on the yellow card; assets/proposal.png (35 KB), loaded once when GenZ story starts. Old drawn proposal removed.

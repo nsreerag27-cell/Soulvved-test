@@ -1,0 +1,10 @@
+MOONFALL V81 (built on V80)
+NEW: Section 8 "Shape modern matchmaking." (Light and Dark only; hidden in GenZ with the rest of #nm)
+- Plain writing box (500 characters), placeholder "Help us build a better matrimony experience".
+- Spinning border + keystroke glow, button pop when active, text shrinks as you write.
+- Button "Share your thoughts" under the box (centred; full width on phones). Count "n / 500" inside the box, orange "N left" near the limit.
+- On send the words float away, then a V-mark thank-you that STAYS until the visitor taps "Write another".
+- Send fires a DOM event for the future API:  document.addEventListener('thoughts:submit', e => POST e.detail.text )
+  (nothing is sent anywhere yet; no secrets in the client).
+- FAQ is now Section 9 (#n9); side dots updated (9 dots); extra background-glow scene added for the new section.
+Files: index.html (new section + dot), styles.css (block at the end, all scoped under #n8; FAQ rule renamed #n9), script.js (block at the end).

@@ -1,0 +1,89 @@
+MOONFALL V122 · built on V121.2 · 25 Nov 2026 · approved and released together with V123 (never released on its own)
+More hero profiles, and the privacy page says we collect data only with permission.
+
+WHAT CHANGED
+- Hero deck: 13 profiles instead of 3 (10 new: Divya, Siddharth, Shreya, Aditya, Ayesha, Pranav, Sharon, Arjun, Neha, Kevin). They cycle in turn, so a profile does not come back until all 13 have been shown. Each has its own
+  name, job and city, intent badge and three tags. Light mode shows each with a photo; Dark mode keeps the
+  violet cards with the avatar.
+- Photos are free-licence Unsplash placeholders (as before). A card's photo is only downloaded when that card
+  is about to come to the front, so the page does not load 13 photos at once.
+- The profiles beyond the top three wait out of sight behind the stack (styles.css), so the look of the deck
+  is unchanged.
+- Safety & privacy page: the "Data we collect" section is now "We collect data only with your permission".
+  It says what you can share and why: the waitlist form (name, email, mobile number with country code, match
+  or parent), thoughts and rants (name and email optional, anonymous, never shown, only our team sees them),
+  and visitor statistics only if analytics cookies are accepted (nothing if declined). "Your choices" now also
+  covers withdrawing permission. The contact address is still "once published here" (none exists yet).
+
+NOT CHANGED
+- Dark mode and GenZ look, the waitlist, thoughts and rants, Our Story, everything else.
+
+FILES
+- Changed: index.html (10 new cards, version tags), styles.css (hiding rule), lv.js (photo loading),
+  safety-privacy.html (text).
+
+TESTED
+- Light, Dark and phone width (390 px): all 13 profiles cycle with the right photo and details; no sideways
+  scroll; no console errors. Privacy page read in Light mode.
+
+ROUND 2 (25 Nov): names, photos and cities (user's choices)
+- Names as chosen: Divya, Siddharth, Shreya, Aditya, Ayesha, Pranav, Sharon, Arjun, Neha, Kevin.
+- New photos for Siddharth (option M10), Arjun (M9), Kevin (M3), Shreya (W8), Ayesha (W7), Neha (W4); Pranav,
+  Divya, Aditya and Sharon keep theirs. The options page photo-options.html is a working page only (not for the site).
+- Ayesha is now in Kozhikode. Meera is now in Mumbai: changed everywhere she appears (hero card, the phone demos
+  including the 3D phone, the GenZ card and the Our Story shortlist) so it stays consistent.
+- assets/phone3d.js changed, and /assets/ files are cached for a year on Vercel, so it is now loaded as
+  phone3d.js?v=122 (script.js and the preload tag in index.html) so returning visitors get the new city.
+
+FILES (V122)
+- Changed: index.html, styles.css, lv.js, script.js (phone3d version only), assets/phone3d.js, our-story.html,
+  safety-privacy.html. Not for the live site: photo-options.html.
+
+ROUND 3 (25 Nov): section 5 (How it works) colour, from the team's note that it was too dark for Light mode
+- The near-black panel is replaced by a blended gradient like the Dusk hero: bright blue melting into periwinkle
+  and lilac, with soft white and lilac clouds. (A flat violet and a pale lilac were tried and rejected.)
+  The gradient repeats as a gentle wave every 130vh so the blue-to-lilac blend is always visible. White text and
+  the dark 3D phone keep good contrast. The phone/tablet version (#nhw) uses the same gradient.
+- The thin line between the heading half and the phone half is gone: the gradient is now drawn once, by the phone
+  half (#story), which reaches up behind the heading half (#hw, now transparent). Nothing moves.
+- The "g" in "meeting" was cut off at the bottom of the heading (a V120 flaw); the heading now has room below it.
+- Only Light mode changes; Dark and GenZ are untouched. Files: lv.css, lv.js (sets --hw-y), index.html (versions).
+
+ROUND 4 (25 Nov): section 5 gradient refined
+- The white cloud streaks (they read as blurred bands) are removed. There is no white left in the background.
+- The blue now has uneven lavender and periwinkle glows of different sizes and shapes (a mesh-style gradient),
+  repeating every 240vh on desktop and tablet-up, 130vh on phones. Still drawn once, so no line between the halves.
+
+ROUND 5 (25 Nov): the outlined "T" in the moving words
+- In the outlined words ("Their blessing", "Two families") the T showed extra lines where its stem meets the bar. Cause: the
+  font's letters are built from overlapping pieces, and an outline draws every overlapping edge. (Swapping to a Bold copy of
+  the font did not help.)
+- Those two words are now drawn as pictures (SVG outlines) made from Mona Sans itself, with the overlapping pieces merged, so each
+  letter, including the T, is one clean outline. Same size, spacing and line thickness as before. The words are decoration
+  (hidden from screen readers, as the moving text already was). Files: lv.js (the outlines), lv.css (the old outline rules removed).
+- Checked large and in the live moving text: the T is one whole shape.
+
+ROUND 6 (25 Nov): thoughts and footer colours (Light mode only)
+- "Tell us what matchmaking gets wrong" (thoughts) now uses the same blue as section 5, plain blue with no lavender glows.
+- The footer uses the same blue, getting darker towards the bottom, with the soft lavender glow behind the big "Soulvved" word.
+- File: lv.css (appended rules, version 122.13). Dark and GenZ unchanged.
+
+ROUND 7 (25 Nov): colours that go with the blue sections (Light mode only)
+- Footer: the logo is now light lilac and white (it was dark violet, which got lost on blue); the intro line, column headings,
+  copyright and links are brighter; the lines are softer white; the "Soulvved" word is a brighter white-to-lilac fade;
+  the button turns lilac on hover.
+- Thoughts: quote marks, small text and cards are lighter and clearer on the blue.
+- The little dots on the right edge turn white while you are over a blue section (new small bit of script in lv.js),
+  and go back to violet on the lavender sections.
+- Files: lv.css (122.14), lv.js (122.9), index.html (version tags).
+
+ROUND 8 (25 Nov): Dusk-style gradient for thoughts and footer (Light mode only)
+- Both now have a deep indigo centre that melts outward into royal blue and, only at the far sides, soft lavender, like the
+  Dusk hero picture. Built from many close colour steps so the blend is smooth, with no bands or hard edges.
+  Thoughts: centre of the section. Footer: centre low, behind the big "Soulvved" word, getting lighter towards the sides and top.
+- File: lv.css (122.15), index.html (version tag).
+
+ROUND 9 (25 Nov): footer without lavender, brighter logo
+- Footer gradient is now blue only (deep indigo centre low, royal blue around it), no lavender at the sides.
+- The V in the footer logo was dim because an older rule coloured its back half a mid violet. Both halves are now near-white
+  and white, with a soft glow. File: lv.css (122.17), index.html (version tag). Thoughts keeps the lavender-edged gradient.

@@ -1,0 +1,7 @@
+MOONFALL V73 - GenZ toggle colour refinement
+
+- ON state: the right-hand profile background is now flat #EE99C2 (pink).
+- ON state: the yellow blurred lights inside the profiles are now white (the yellow track is unchanged).
+- OFF state, Light page: track is the lavender-to-sky wash; chevrons 2 and 3 use matching indigo/blue.
+- OFF state: profile bubble has a lavender background and lavender ring/online-dot border (Dark and GenZ pages keep their own ring colours).
+- Only the toggle changed (index.html art, styles.css .sw rules). Light/Dark/GenZ pages otherwise untouched.

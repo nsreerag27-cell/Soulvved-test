@@ -1,0 +1,3 @@
+V95 (built on V94) - transparent header in Light mode
+- Home nav and inner-page nav.pn: background transparent with a light 10px blur, so the sunlit background and nets run behind the header.
+- Light only (Dark and GenZ headers unchanged). styles.css + pages.css only.

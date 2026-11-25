@@ -389,3 +389,80 @@ body.lv .lv-mq .tr.b span.o{color:var(--lv-vio);-webkit-text-stroke:0}
  .lv-sky s,.lv-sky i,.lv-sky b{animation:none}
  body.lv .lv-cov{position:relative!important;transform:none!important;opacity:1!important}
 }
+
+/* =====================================================================
+   V122 · section 5 (How it works): a blended gradient like the Dusk hero. Bright blue at the top melts into
+   periwinkle and lilac, with soft white clouds. The heading half (#hw) and the phone half (#story) are one
+   continuous picture: it repeats as a soft wave every --hw-P (130vh) and lv.js sets --hw-y (the heading half's
+   height) so the wave lines up across both halves and no line shows between them.
+   ===================================================================== */
+body.lv{--hw-P:240vh;--hw-grad:
+  radial-gradient(24% 11% at 14% 20%,rgba(150,128,255,.72),transparent 100%),
+  radial-gradient(20% 9% at 84% 25%,rgba(124,146,255,.62),transparent 100%),
+  radial-gradient(34% 15% at 42% 40%,rgba(160,132,255,.74),transparent 100%),
+  radial-gradient(22% 10% at 90% 52%,rgba(190,146,255,.62),transparent 100%),
+  radial-gradient(28% 12% at 10% 64%,rgba(150,132,255,.68),transparent 100%),
+  radial-gradient(30% 13% at 62% 76%,rgba(138,150,255,.62),transparent 100%),
+  radial-gradient(20% 8% at 26% 86%,rgba(172,136,255,.55),transparent 100%),
+  linear-gradient(180deg,#2D45E5 0%,#3A50EE 30%,#4A5AF0 58%,#4054EE 82%,#2D45E5 100%)}
+/* the gradient is drawn ONCE, by #story, which reaches up behind the heading (negative margin + the same amount of
+   padding, so the phone and text don't move); #hw is transparent and sits above it. One box = no seam. */
+body.lv #nm>#hw{background:none;clip-path:none;margin-bottom:0;position:relative;z-index:2;color:#fff;padding-bottom:clamp(48px,5vw,80px)}
+body.lv #story{margin-top:calc(var(--hw-y,0px) * -1);padding-top:var(--hw-y,0px);background-image:var(--hw-grad);background-size:100% var(--hw-P);background-position:0 0;background-repeat:repeat-y;color:#fff;
+ clip-path:inset(0 calc(var(--e,0)*6vw) 0 calc(var(--e,0)*6vw) round calc(36px + var(--e,0)*24px) calc(36px + var(--e,0)*24px) 36px 36px)}
+body.lv #nm>#nhw{background-image:var(--hw-grad);background-size:100% var(--hw-P);background-position:0 0;background-repeat:repeat-y;color:#fff}
+body.lv #hw h2,body.lv #nhw h2,body.lv #story .n-txt h2{color:#fff}
+body.lv #story .n-chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff}
+body.lv #story .n-chip i{background:rgba(255,255,255,.24);color:#fff}
+body.lv #story .n-steps i{background:rgba(255,255,255,.32)}
+body.lv #story .n-steps i.on{background:#fff}
+body.lv #story .n-txt .tag{background:rgba(255,255,255,.18);color:#fff}
+body.lv #story .n-txt .lead{color:rgba(255,255,255,.9)}
+body.lv #story .n-hint{color:rgba(255,255,255,.75)}
+body.lv .lv-num{color:rgba(255,255,255,.1)}
+body.lv #story .btn,body.lv #nhw .btn{background:#fff;color:#120F2B}
+body.lv #story .btn:hover,body.lv #nhw .btn:hover{background:#120F2B;color:#fff}
+body.lv #nhw .m-h .lead,body.lv #nhw p{color:rgba(255,255,255,.9)}
+@media(max-width:1023.98px){body.lv{--hw-P:130vh}}
+/* V122 · outlined words are drawn as one-piece SVG outlines (see lv.js) */
+body.lv .lv-mq span.ow{display:block;height:1em;color:transparent}
+body.lv .lv-mq span.ow svg{display:block;margin-top:-.205em;overflow:visible;fill:none;stroke:var(--lv-ink,#120F2B);stroke-width:1.5px;stroke-linejoin:round}
+/* V122 · thoughts and footer use the same blue as section 5 (Light mode only) */
+body.lv #nm>#n7{background:linear-gradient(180deg,#2D45E5 0%,#3A50EE 35%,#4A5AF0 62%,#3A50EE 100%);color:#fff}
+body.lv .ft{background:
+  radial-gradient(55% 22% at 50% 80%,rgba(150,128,255,.7),transparent 100%),
+  radial-gradient(28% 14% at 16% 90%,rgba(124,146,255,.6),transparent 100%),
+  radial-gradient(26% 12% at 86% 84%,rgba(172,136,255,.55),transparent 100%),
+  linear-gradient(180deg,#2D45E5 0%,#3A50EE 30%,#2F43D0 62%,#1A2488 86%,#0E1356 100%)!important}
+/* V122 · colours that belong with the blue sections (section 5, thoughts, footer) */
+/* side dots turn white over blue */
+body.lv.lv-bl .dots a{background:rgba(255,255,255,.4)}
+body.lv.lv-bl .dots a.on{background:#fff}
+/* thoughts: quotes and small text lighter so they read on blue */
+body.lv #n7 .lead{color:rgba(255,255,255,.84)}
+body.lv #n7 .n7-ht,body.lv #n7 .meta,body.lv #n7 .meta .hint{color:rgba(255,255,255,.76)}
+body.lv #n7 .tc{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important;box-shadow:0 22px 44px -28px rgba(8,12,70,.7)!important}
+body.lv #n7 .tc .q{color:#D6D0FF}
+/* footer: logo, text and word */
+body.lv .ft-v .v1{fill:#C9C2FF}
+body.lv .ft-v .v2{fill:#fff}
+body.lv .ft-v{filter:drop-shadow(0 8px 18px rgba(8,12,70,.35))}
+body.lv .ft .ft-lead{color:rgba(255,255,255,.84)}
+body.lv .ft-cols h3{color:rgba(255,255,255,.7)}
+body.lv .ft-cols a{color:#fff}
+body.lv .ft-cols a:hover{color:#D6D0FF}
+body.lv .ft-bot{border-top-color:rgba(255,255,255,.2);color:rgba(255,255,255,.76)}
+body.lv .ft .ft-btn:hover{background:#D6D0FF;color:var(--lv-ink)}
+body.lv .lv-word{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(214,208,255,.12) 70%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text}
+/* V122 · thoughts and footer: deep indigo centre melting outward into royal blue and, only at the far sides, soft lavender
+   (like the Dusk hero). Many close stops so the blend has no visible bands or edges. */
+body.lv{--dusk:#1B1F8E 0%,#1D2394 10%,#222A9F 22%,#2B38B2 34%,#3846C4 46%,#4755CF 58%,#5E69D6 69%,#7B7ADE 79%,#9A8DE6 88%,#B9A8EE 96%,#C4B2F0 100%}
+body.lv #nm>#n7{background:radial-gradient(ellipse 78% 105% at 50% 58%,var(--dusk))}
+body.lv .ft{background:radial-gradient(ellipse 80% 120% at 50% 92%,var(--dusk))!important}
+/* V122 · footer: no lavender, only blue melting into deep indigo; brighter logo */
+body.lv .ft{background:radial-gradient(ellipse 85% 120% at 50% 92%,#1B1F8E 0%,#1D2394 10%,#222A9F 22%,#2B38B2 34%,#3342C0 48%,#3A4CCB 62%,#3F52D4 78%,#4256DA 100%)!important}
+body.lv .ft-v .v1{fill:#DAD6FF;opacity:1}
+body.lv .ft-v .v2{fill:#fff;opacity:1}
+body.lv .ft-v{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(8,12,70,.35))}
+html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v1{fill:#E4E1FF}
+html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v2{fill:#fff}

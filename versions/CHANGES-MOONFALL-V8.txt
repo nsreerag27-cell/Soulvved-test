@@ -1,0 +1,8 @@
+MOONFALL V8 - Loader smoothness fix
+Cause: the 3D engine (assets/phone3d.js) started up while the loader was playing. Creating the WebGL renderer
+and compiling shaders blocks the browser's main thread (about 3.5 s in GenZ, 2 s in Light/Dark in my test),
+so the loader animation froze and stuttered.
+Fix: phone3d.js is no longer loaded with the page. script.js loads it the moment the loader finishes
+(or immediately when no loader is running, e.g. toggling modes). The model files are still preloaded
+during the loader, so the phones appear quickly afterwards.
+Result in test: no long blocking tasks during the loader in Light/Dark; GenZ one 0.2 s task (down from 3.5 s).

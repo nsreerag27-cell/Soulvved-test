@@ -1,0 +1,14 @@
+MOONFALL V106  (18 Nov 2026)
+
+GenZ mode
+1. Footer V: the two halves now slide together (with a small spin) every time the footer scrolls into view,
+   and also follow the pointer / spring apart on tap, same as Light and Dark.
+2. Music player is smaller (292 px wide on desktop, 264 px on phones, smaller record, buttons and text).
+3. Seek bar redrawn: filled track and a round thumb that sits inside the bar, so it no longer touches or
+   clips at the left edge when a song starts or the right edge when it ends.
+
+Light mode
+4. The "?" marks beside "Questions families ask" are larger, solid brand violet (three shades), with a soft glow
+   and a livelier float and tilt. Dark mode untouched.
+
+Note: the 6 songs (~9 MB) only download when someone presses play; they do not affect page load.
