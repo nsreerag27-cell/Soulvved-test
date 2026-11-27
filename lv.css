@@ -466,3 +466,11 @@ body.lv .ft-v .v2{fill:#fff;opacity:1}
 body.lv .ft-v{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(8,12,70,.35))}
 html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v1{fill:#E4E1FF}
 html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v2{fill:#fff}
+
+/* V127 perf: no backdrop blur inside panels that move or are re-shaped every scroll frame.
+   A blur behind 14 drifting thought cards, the story-card labels and the step chips had to be
+   recomputed on every frame of the slide-over; on the dark panels it was barely visible anyway. */
+body.lv #story .n-chip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.12)}
+body.lv #st .st-n{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,14,40,.42)}
+body.lv #n7 .tc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.1)!important}
+@media(min-width:861px){body.lv #st .st-c{will-change:transform}}

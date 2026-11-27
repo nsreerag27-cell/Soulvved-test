@@ -1,0 +1,355 @@
+MOONFALL V127 · built on V123 (live) · RELEASED 28 Nov 2026 (approved by the user)
+
+IN SHORT
+- GenZ mode: completely redesigned (poster look, live family chat in the hero, sparkle sticker that grows
+  into the scroll transition, torn-ticket hero edge, real app screens, chai rant booth "Spill it." +
+  "Spilled tea." sticky-note wall, new GenZ switch). Detailed history below (V127 to V127.25).
+- Normal mode (Light + Dark): smoother "Your intent -> How it works", story cards and rant booth
+  (V127.26), and no more moving line across the Dark-mode background (V127.27).
+- Files changed: index.html, genz.css, genz.js, lv.css, lv.js, lvd.css, script.js, assets/chai.js,
+  assets/notes.js, assets/phone3d.js; new photos assets/couples/hero-chai.jpg and forever-hands.png.
+  All ?v= tags are now 127 (chai.js and notes.js also got one, so browsers fetch the new copies).
+- Not deployed: the sample pages used while choosing (photo-samples.html, edge-samples.html) stay in the
+  prototype folder only.
+
+------------------------------------------------------------------------------------------------------
+DETAILED HISTORY (written while the prototype was being built)
+
+MOONFALL V127 · built on V123 (live) · 27 Nov 2026 · PROTOTYPE FOR APPROVAL
+GenZ mode redesigned from the user's ten inspiration posters. Light and Dark modes are unchanged (V123).
+
+WHAT THE USER ASKED
+- Redesign GenZ: new layout, transitions, UI/UX, colours, components, elements and buttons, all close to the
+  attached posters (GEN Z office, fitness hero, sticker poster, Birdwingo, Vogue Archrival, Payto, V!ZA, Wyb cards).
+- Same content: the manager's GenZ copy. Leave the rant booth + notes slot blank; don't design around it.
+- Use the nine design skills where relevant.
+- Note: the inspiration websites (gsap.com, umohsg.com) could not be opened in the browser, so the design is
+  built from the posters and the described Dribbble shots.
+
+THE DESIGN SYSTEM (one theme across the page)
+- Colours: lilac #C9C6FA, pink #F6B0E7, mint #C6EEDC, butter #F8EF7E, mehendi green #1E8A52, rani #FF4DB8,
+  lime #D2F65A (main buttons), ink #121212, paper #F5F4F1. Pink + green + yellow also read as Indian wedding colours.
+- Type: Archivo only. Wide heavy capitals for headlines (like "GEN Z office"), narrow capitals for stickers.
+- Elements: words sitting on tilted pastel pills; black pill labels; speech-bubble, cloud, round and tag stickers;
+  scalloped edges; ticket cards with a perforation; a lime button with a black arrow disc; black and white pill buttons;
+  a photo bento.
+
+THE PAGE
+1. Hero: a lilac poster card framed in black, "YOU PICK. THE FAM BLESSES." with words on pills, the couple photo in an
+   arch with stickers around it (drag them; a flick carries on a little). Hover anything and a design-tool selection
+   box with handles snaps to it (Vogue Archrival idea). Entrance once after the loader.
+2. Why we built it: the line with a pill highlight, three tilted problem cards.
+3. Two worlds: two scalloped posters (pink biodata, mint swipe) with a "+" between; then a black section where
+   stickers burst out around "SO WE MERGED THE GROUP CHATS." (sticker poster idea); stickers can be dragged.
+4. Your vibe: three ticket cards (butter, pink, lilac); the picked one lifts and gets a black tick.
+5. How it works: four colour panels with a phone screen each slide sideways while the section holds still
+   (desktop), with a progress bar; stacked on phones. Ends with a black "Your turn." card.
+6. For parents: a lime "you you you" card and a black "fam fam fam" card (the Payto card idea), "Free to use" sticker.
+7. Safety: a scalloped butter board with four black pills that slide in once.
+8. Story: a photo bento (V!ZA idea): three photos + rani, butter and green tiles; Start my story button.
+9. Invite: still hidden behind the flag (ticket design ready).
+10. Rant booth + notes: EMPTY slot.
+11. FAQ: white pill rows with a lime plus; the open one turns butter. Footer: mehendi green with a scalloped top.
+Removed in GenZ: cursor sparkles, click hearts, confetti.
+
+SKILLS USED
+frontend-design + impeccable (plan, one theme, brief wins), design-taste-frontend (real photos, one entrance, hover
+layer), ui-ux-pro-max (contrast, tap sizes), emil-design-eng + review-animations + apple-design (press scale .97,
+custom ease-out curves, transform/opacity only, hover only on mouse devices, interruptible drags with momentum,
+reduced motion), gsap skills (pinned sideways scroll, stagger) done in plain JS, so no extra library to download.
+
+FILES
+- index.html: new GenZ content, Archivo font added, booth + notes markup removed, version meta.
+- genz.css, genz.js: rewritten. script.js: the same safety checks as V126 (old GenZ code skips itself).
+
+TESTED (Browser pane)
+- 1024 desktop and 375 phone: no sideways scroll, no console errors.
+- Selection box, sticker drag, sticker burst, tickets, sideways steps, FAQ, footer.
+- GenZ off (Dark), Dark off (Light), GenZ on again: clean; words swap back.
+- Not checked: smoothness on a real screen.
+
+V127.1 · 27 Nov 2026 · after the user's review ("liked the page design"), two improvements
+1) The hero is now a small design tool, not just a label:
+   - hover any piece (tag, headline lines, the PICK and FAM pills, stickers, the photo arch, the sparkle) and a frame shows its name;
+   - click it to select: drag to move, pull a corner to resize, the round handle above turns it (hold Shift for 15° steps),
+     arrow keys nudge it; a toolbar recolours it (pink, mint, butter, lilac, lime, white), brings it forward or resets it;
+   - Escape or a click on empty space deselects. Phones: tap to select, then drag. A small "Try it" line explains it
+     and fades once used. The buttons and text stay normal so joining still works.
+2) Transitions between sections 1, 2 and 3 (from the user's umohsg.com recordings, insp 1 and insp 2):
+   - 1 → 2: as you scroll, the hero's sparkle grows and turns until the whole screen is lime, then the lime lifts away
+     with a wavy bottom edge and section 2 is underneath. Desktop: the hero card holds still while this happens;
+     phones: it starts once the end of the hero card is in view.
+   - Section 2 ("Why we built Soulvved") is now dark (the page underneath) and stays put.
+   - 2 → 3: section 3 rises over it like a sheet: inset from the sides with a curved top that flattens to full width,
+     with a slight lean that follows how fast you scroll.
+TESTED: desktop (1024) and phone (375): editor (drag, handles, toolbar), both transitions step by step, no sideways
+scroll, no console errors, GenZ → Dark → Light → GenZ switching clean. Smoothness on a real screen still to check.
+
+V127.2 · 27 Nov 2026 · fixes from the user's screenshot
+- The growing star was blurry (a 34 px shape stretched like a picture). It is now drawn as a vector outline at its real
+  size on every frame, so it stays sharp at any size.
+- The star went past the screen edges and under the nav bar. It now glides to the centre of the visible area early,
+  grows fully inside the screen first, and only then fills the screen as the lime takes over. It is drawn on a
+  full-screen layer, so nothing can spill outside the screen.
+- The 'Try it' note covered the 2 logins / 1 plan / 0 guesswork chips. It now sits centred at the bottom of the hero card
+  (phones: under the photo, in the normal flow).
+TESTED: desktop (1024) and phone (375), star at several scroll points, no console errors.
+
+V127.3 · 27 Nov 2026 · fix from the user's screenshot
+- The lime background faded in behind the star while it was still growing, tinting the hero a murky green. It now
+  stays hidden until the star itself covers every corner of the screen, and only then switches on (unseen), so the
+  screen turns lime only through the star.
+- Closed a 1-pixel light seam between the hero and section 2 that showed under the wave.
+TESTED: desktop, star at several scroll points, the wave reveal, no console errors.
+
+V127.4 · 27 Nov 2026 · fix from the user's screenshot
+- The star left two corners of the screen uncovered before the reveal began. Its final size is now worked out from the
+  actual corner distances of the screen it is on, so it always covers the whole screen, corners included, by about 85%
+  of the way through.
+- After that the screen holds solid lime for a short stretch of scrolling; only then does the wavy edge start rising
+  from the bottom to reveal section 2 (hero gets a little more scroll room for this: 120vh desktop, 132vh phones).
+TESTED: 1900 x 830 (the user's screen size) step by step: full cover with corners, lime hold, wave rising from the bottom.
+
+V127.5 · 27 Nov 2026 · the user asked for no lime hold, and a curtain instead of section 2 scrolling in
+- No more solid-lime pause: the star now covers the screen exactly as its growth ends, and the very next scroll
+  starts lifting the lime.
+- Curtain: section 2 is tucked behind the last screen of the hero, so it is already in place, stuck at the top,
+  when the star has filled the screen. Each scroll lifts the lime curtain (wavy edge rising from the bottom) off a
+  still section 2; section 2 no longer slides up into view. Section 3 starts one screen later, after the curtain is gone,
+  and then rises over section 2 as before.
+- Whether the hero card holds still is now decided once per screen size (it was flipping while scrolling, which
+  threw the timing off); a faint line between the lime and its wavy edge is gone.
+TESTED: 1900 x 830 and phone 375: star full -> curtain lifts off a still section 2 -> section 3 rises; no sideways
+  scroll, no console errors.
+
+V127.6 · 27 Nov 2026 · fix from the user's screenshot
+- The curtain's edge had a dark bump rising into the lime. The edge is now one smooth curve with the lime hanging down
+  (deepest in the middle), no sideways wave motion; it flattens a little as it lifts. Section 2 shows right under it.
+TESTED: 1900 x 830 mid-reveal.
+
+V127.7 · 27 Nov 2026 · the user preferred the wave; the issue was the dark band
+- Wave edge restored (V127.5 shape and motion).
+- The dark band under the curtain was the end of the hero still lying on top of section 2, with a straight edge
+  cutting across its text. The whole hero now hides once the star covers the screen, so the curtain reveals
+  section 2 directly under the wave.
+TESTED: 1900 x 830 at two points of the reveal.
+
+V127.8 · 27 Nov 2026 · hero editor narrowed, background colour on tap
+- Only the two pills (PICK, FAM) and the four stickers can be hovered, selected, dragged, resized and turned.
+  The tag, headline lines, photo arch and sparkle are no longer editable.
+- The colour swatches are gone from the toolbar (it keeps Bring forward and Reset).
+- Tap the hero background to change its colour: lilac -> pink -> mint -> lilac. On pink the scalloped edge turns lilac
+  and the pink FAM pill turns butter; on mint the scallops stay pink and the mint sticker turns lilac, so nothing
+  blends into the background. Lime and white buttons read on all three. A tap that only deselects, or a drag, doesn't
+  change the colour. The 'Try it' line now says this.
+TESTED: desktop: colour cycle, pill drag with handles and toolbar, no console errors.
+
+V127.9 · 27 Nov 2026 · doodled focus box
+- The selection is now a hand-drawn camera-focus box: four doodled corner brackets (they are also the resize
+  handles) and a doodled curved arrow to turn it. It snaps in slightly, like a camera focusing, on each new selection.
+- Hover shows the same brackets, lighter. No labels anywhere (the name and size tags are gone).
+TESTED: desktop: select a sticker, brackets + arrow, no label, no console errors.
+
+V127.10 · 27 Nov 2026
+- Selecting a pill or sticker now shows only the doodled focus brackets: no turn handle and no Edit / Bring forward /
+  Reset bar. Drag to move; drag a corner bracket to resize (kept, as asked).
+- The brackets have a thin white outline so they show on the dark photo as well.
+- The 'Try it' line: 'tap the background to change its colour. Drag the pills and stickers, pull a corner to resize them.'
+TESTED: desktop: select, resize from 110 px to 260 px wide, brackets visible on photo, no console errors.
+
+V127.11 · 27 Nov 2026 · user's screenshots
+- Speech-bubble stickers: the tail was a half-hidden square; it is now a proper triangular tail joined to the bubble.
+- Two worlds cards: the swipe cards now carry profile photos with name tags (Ananya, Rohan, Divya; Unsplash
+  placeholders like the rest of the page). The empty biodata box is now a filled-in biodata in handwriting:
+  Height 5'4" (Mom wrote 5'6"), Hobbies: Cooking. Maggi counts., Gotra: Ask Dadi, Looking for: Doctor. Or engineer. Or NRI.
+  (New copy written for this, as the user asked; flag it to the manager.)
+- Music player: rebuilt as one tidy grid inside its black border (record, title, three buttons; the seek bar below),
+  rounded corners that fit two rows, and a hard lime offset shadow with a black edge, like the GenZ toggle's shadow,
+  visible on both light and dark sections.
+- Re-checked the curtain at 1900 x 830: the hero's straight dark edge no longer crosses section 2 (fixed in V127.7).
+TESTED: desktop 1024 and 1900 x 830, phone 375; no sideways scroll, no console errors.
+
+V127.12 · 27 Nov 2026
+- The swipe route's three profile cards now take turns at the front: every 2.6 seconds the front card slips back to the
+  left and the next profile slides forward to the centre (Divya -> Rohan -> Ananya -> ...). It pauses while the mouse is
+  over the cards, stops when the section is off screen, and stays still for people who ask for less motion.
+TESTED: desktop: the cards cycle, no console errors.
+
+V127.13 · 28 Nov 2026
+- Story collage (section 8): the text tiles were too short for their words ('SHAADI, SET, GO.' and 'Same intent...' were cut off)
+  and the wide photo tile cropped faces. Tiles now grow to fit their text (minimum a third of the screen height) and the
+  photos are framed on the faces.
+- Couple photos: NOT changed yet. A sample page (photo-samples.html in the prototype folder) shows 12 options, each as the
+  tall hero arch and as a wide story tile with faces kept in frame, next to the current three. Waiting for the user's picks:
+  one number for the hero, three for the story.
+TESTED: desktop 1024 x 768, story collage top row.
+
+V127.14 · 28 Nov 2026 · couple photos chosen by the user
+- Hero arch: the user's chai-stall photo (assets/couples/hero-chai.jpg) in place of the Unsplash one.
+- Story, the ask: Unsplash 'Couple posing outdoors' (sample option 5).
+- Story, the forever: the user's holding-hands photo (assets/couples/forever-hands.png).
+- Story, the spark: not mentioned, so it keeps its current photo.
+- The page now accepts a file path as well as an Unsplash id for any of these photos.
+TESTED: desktop: hero and story tiles with the new photos.
+
+V127.15 · 28 Nov 2026 · section 5 (How it works) phones
+- The simple mock screens are replaced by the real app screens from the mobile version of the page: the same status bar
+  and notch, Aarav's home with Meera's profile card (real photo) and pass / like buttons, the Talk screen (first call
+  planned together + a This or That chat), Proceed to parents (You: Yes, Meera: Yes, 'I'd like a little more time'), and the
+  parents' chat (Mehta + Nair). Their styles are ported from responsive.css and scoped to this section.
+- The phones keep their real proportions; on short screens they shrink a little to fit the panel (never stretch).
+- They keep the app's own violet branding, because they show the real product.
+TESTED: desktop 1280 x 760 (all four screens), phone 375; no sideways scroll, no console errors.
+
+V127.16 · 28 Nov 2026
+- Section 3 (the black 'So we merged the group chats' part): hovering a sticker with the mouse now shows the doodled
+  camera-focus brackets around it, tilted to match the sticker, and they follow it while it is dragged. Mouse only.
+TESTED: desktop: brackets around the BIODATA sticker on hover, no console errors.
+
+V127.17 · 28 Nov 2026 · hero chat
+- Hero: the photo is replaced by a live family group chat ('Shaadi, Set, Go!' - Mom, Dad, Sharma Aunty, You) in the page
+  theme: white card, black border and offset shadow, butter header, butter (Mom), lime (You) and lilac (Soulvved) bubbles,
+  a dotted background, a blinking LIVE badge. When the hero is on screen it plays a short scene with typing dots (Mom's
+  47 shortlisted profiles, 'mom. MOM.', Soulvved explaining separate logins and the double yes).
+- Anyone can then reply: type in the box or tap a quick reply (How does it work? / Is it free? / Not now, Mom). Mom answers
+  with lines written in advance, matched to keywords (how it works, free, more time, shaadi, safety, private chats, love,
+  joining, hello, no) or a friendly fallback. NOTHING typed is sent anywhere or saved; replies are not AI.
+  New copy written for this (Mom's replies, the scene) - flag it to the manager; facts follow the manager's brief.
+- The chai-stall photo moved to the story's 'The spark' tile. Stickers moved so they don't cover the chat header or the
+  input. Taps inside the chat don't change the hero colour; the chat scrolls on its own.
+TESTED: desktop 1280 x 760 (scene, typing 'is it free?', star transition), phone 375; no sideways scroll, no console errors.
+
+V127.18 - Rant booth and sticky notes are back (prototype)
+- The empty "rant booth" slot now holds the chai rant booth and the sticky-notes wall again,
+  working exactly as before: tap the glass (or the new "Spill the tea" button) to spill, write in
+  the puddle, optional name + email, send; notes load from data/notes.json and open when tapped.
+- Restyled to match the V127 page: black background with a faint dot texture, wide capital
+  headings, white "Anonymous" pill, lime "Spill the tea" button with a round arrow (same as the
+  other buttons on the page). Only the frame changed; the glass, puddle and notes are untouched.
+- Wide screens: the notes sit on the right half of the booth like before; the booth heading now
+  wraps onto two lines so the two headings no longer overlap.
+- Fixed an old leftover: resizing the window threw an error from the removed GenZ story canvas.
+- Files: index.html, genz.css, genz.js, script.js.
+- Tested: 1280 desktop, 768 tablet, 375 phone - glass loads, spill + writing box opens, notes load
+  and open, no sideways scroll, no script errors. (screens/screen-1..4.png are still missing, same as
+  the live site - waiting for real app screenshots.)
+
+V127.19 - Rant booth fixes (section 9)
+- Notes heading "Hot takes from the booth" is now "Spilled tea." (shorter, ties to the chai).
+- Both headings ("The rant booth is open." and "Spilled tea.") are now exactly the same size.
+- Removed the "Anonymous" pill (the line under the heading already says it).
+- The tea glass is about 30% bigger and sits lower, closer to the size of the sticky notes.
+  It never overlaps the "Spill the tea" button: on shorter screens it automatically stays a
+  little smaller to fit. Spill, puddle and writing box still fit on screen.
+  (assets/chai.js now reads two optional settings from the page, --chai-k = size and
+  --chai-dy = how far down; without them the glass behaves exactly as before.)
+- Files: index.html, genz.css, assets/chai.js.
+- Tested: 1280x760 and 1440x900 desktop, 375 phone - spill + writing box, no sideways scroll,
+  no script errors.
+
+V127.20 - Rant booth round 2 (section 9)
+- Headings: "The rant booth is open." is now "Spill it." (pairs with "Spilled tea.").
+  On wide screens both headings and their lines underneath now sit at exactly the same height.
+- Edges: the top of the booth now has a scalloped edge like a chai-stall awning; the bottom drips
+  into the FAQ like spilled tea (irregular drips, one fixed shape, no animation, no extra loading).
+- Buttons: "Serve it hot" is now a lime pill with the round ink arrow (same as "Spill the tea" and the
+  other page buttons); "Add name & email" is a white pill with an ink outline (the page's second
+  button style). The name/email pop-up got rounded corners and a lime focus ring to match.
+- Spill glitch: the glass rolled past the bottom-left edge of the booth after falling and got sliced
+  off by the edge (worse after V127.19 moved it lower). The glass now stands a little higher and a
+  little to the right, so the fall, the puddle and the writing box all stay inside the booth.
+  The glass size now adapts to the screen so it never touches the "Spill the tea" button.
+- Files: index.html, genz.css, assets/chai.js (new optional --chai-dx; --chai-dy may be negative).
+- Tested: 1280x760 and 1440x900 desktop, 375 phone; no sideways scroll, no new script errors.
+  The Browser pane slows animations, so smoothness still needs a check on a real screen.
+
+V127.21 - Booth button removed, new thank-you look, hero colour sets
+- Rant booth: removed the "Spill the tea" button. It did the same thing as tapping the glass and took
+  space from it; the glass now uses that space (a little bigger, still lands inside the booth when it
+  falls). The "Tap to spill" hint stays.
+- Thank-you message after sending a rant: now in the V127 look - white card, ink outline, solid ink
+  shadow (same as the hero chat box), bold capital heading, plain body text, lime "Got it" pill, lime
+  timer bar. Text now says the rant may go up on the "Spilled tea" wall (was "Hot Takes").
+- Hero colours: each background now has its own colour set, and no colour repeats among the
+  highlighted word, the chat header and the stickers:
+    lilac: FAM lime, chat header butter, stickers pink / mint / white
+    pink:  FAM butter, chat header mint, stickers lime / lilac / white
+    mint:  FAM pink, chat header lilac, stickers butter / white / hot pink
+  Chat bubbles: family = white, you = ink with white text; chat background = paper. Bottom scallops
+  are ink on every background. Colours fade over when the background changes.
+- Files: index.html, genz.css, assets/notes.js (one sentence).
+- Tested: 1280 desktop and 375 phone, all three hero backgrounds, full rant flow up to the thank-you
+  (nothing is sent; the rants address isn't set yet). No sideways scroll, no new errors.
+
+V127.22 - Paint drips under the hero, chat wallpaper, new GenZ switch
+- Hero: the bottom edge of the coloured card now drips like wet paint into the black page (fat
+  drips of different lengths with round ends and a few loose drops). The drips are always the
+  card's own colour, so they change with it when the background is tapped. To keep the drips on
+  screen the card is a little shorter (less padding top/bottom, chat box 56px shorter on desktop).
+  The card no longer hides things outside its edges (needed for the drips).
+- Chat box: a messaging-app style wallpaper behind the messages - our own light line doodles
+  (chai glass, hearts, ring, marigold, envelope, music note, camera, plane, smiley, stars) on the
+  paper colour. Drawn by us, not copied from any app.
+- GenZ switch (header, GenZ mode only): now a lime pill with an ink knob holding a lime spark, like
+  the page's buttons; the spark turns a little on hover. Normal-mode switch unchanged. Switching
+  GenZ off and on again tested and works.
+- Files: genz.css only.
+- Tested: 1280 desktop and 375 phone, lilac and mint backgrounds; no sideways scroll, no errors.
+
+V127.23 - Sparkle sticker (+ edge samples)
+- The small dark sparkle that the scroll star grew out of was hard to see, so the star seemed to come
+  from nowhere. It is now a real sticker: a lime sparkle with an ink outline and shadow, at the
+  chat's bottom-left corner. It can be dragged like the other stickers, and when you scroll the big
+  lime star grows out of wherever the sticker is.
+- Hero colour sets adjusted so lime (now the sparkle) isn't used twice: lilac set FAM = mint and
+  "No rishta ambush" = green; pink set "Double yes" = lilac and "No rishta ambush" = green.
+- edge-samples.html: six options for the hero's bottom edge (gooey melt, liquid wave, splatter,
+  dry brush, few long drips, gooey melt with slow drip) - waiting for the user's pick. The current
+  paint drips (V127.22) stay until then.
+- Files: index.html, genz.css, genz.js, edge-samples.html (new).
+
+V127.24 - Torn-ticket edge, flat sparkle sticker on "blesses."
+- Hero bottom edge: the paint drips are replaced by a torn-ticket zigzag in the card's colour, with a
+  faint dashed perforation line just above it. The card's bottom corners are now square so the tear
+  runs edge to edge. The card is back to its original size (the shortening was only for the drips).
+- Sparkle sticker: now flat lime like the other stickers (no outline, no shadow) and starts on the
+  top-right corner of "BLESSES." - the fam's blessing. Still draggable; the scroll star still grows
+  out of it wherever it is.
+- Files: index.html, genz.css, genz.js.
+- Tested: 1280 desktop and 375 phone; no sideways scroll, no errors.
+
+V127.25 - Section 2 card colours, mint sticker fix
+- Section 2 "what went wrong" cards: "You see 10 of 1,000" is now yellow (butter) and "Every 'no'
+  turns into an argument" is now a soft sky blue (new colour #BCDDFB, same softness as the other
+  pastels). "Your number gets shared" stays pink.
+- Hero on the mint background: "No rishta ambush" was white text on a white sticker (invisible).
+  It is now green with white text, the same as on lilac and pink.
+- Files: index.html, genz.css.
+
+V127.26 - Normal mode (Light + Dark): smoother "Your intent -> How it works", story and rant booth
+Checked with the review-animations / emil-design-eng rules (GPU-only motion, no layout reads in scroll
+handlers, no per-frame recomputed effects). The page's JavaScript was already light (no long frames);
+the lag came from drawing work and a few layout reads in the middle of frames:
+- Rant booth: the 14 drifting thought cards each had a see-through blur that had to be redone every
+  frame while the booth slid in. Removed (plain tint instead; the panel is dark so it looks the same).
+  The booth's drifting no longer measures the page on every scroll (it only marks it and measures at
+  the start of its own frame), a card looping back to the bottom no longer measures its height in the
+  middle of moving the others, and the booth wakes up 300px before it is on screen so any rebuild
+  happens before it slides in. Nothing runs while it is off screen.
+- Your story: the labels on the three photo cards lost their see-through blur (dark tint instead);
+  the cards are now on their own graphics layers while they fly in. The marquee after the cards no
+  longer measures its own width on every scroll frame (measured once per layout) and stops updating
+  when it is far away.
+- How it works: the "step" chips lost their see-through blur; the 3D phone starts drawing 1200px
+  before it is on screen instead of 200px, so its first (heavy) draw happens while "Your intent" is
+  still, not during the slide-over.
+- Files: lv.css, lv.js, script.js, assets/phone3d.js (one number).
+- Tested: 1440x900 Light and Dark: transitions, story cards, marquee, drifting thoughts all still
+  work, no errors. Smoothness must be judged on a real screen (the preview pane slows animation).
+
+V127.27 - Dark mode: no more line across the background
+- The violet light bands behind the page stretch shorter and longer as you scroll. Their top edge was
+  a hard cut, and the page-wide fade only partly hid it, so a faint horizontal line showed and moved
+  while scrolling. Each band now fades out softly toward its own top, so there is no edge at any
+  length. Light mode is unaffected.
+- File: lvd.css.

@@ -218,7 +218,7 @@ N.mount=function(root){
  };
  function thanks(done){
   const ov=document.createElement('div');ov.className='rthx-w';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','rthxh');
-  ov.innerHTML='<div class="rthx"><b id="rthxh">Rant received. Thank you!</b><span>We take every rant seriously. Our team reads each one, and if we love yours, it goes up in Hot Takes.</span><button type="button" class="rthx-ok">Got it</button><i></i></div>';
+  ov.innerHTML='<div class="rthx"><b id="rthxh">Rant received. Thank you!</b><span>We take every rant seriously. Our team reads each one, and if we love yours, it goes up on the Spilled tea wall.</span><button type="button" class="rthx-ok">Got it</button><i></i></div>';
   document.body.appendChild(ov);const ok=ov.querySelector('.rthx-ok');ok.focus({preventScroll:true});let gone=0;
   const stop=e=>{e.stopPropagation();if(e.type==='wheel'||e.type==='touchmove')e.preventDefault()};
   ov.addEventListener('wheel',stop,{passive:false});ov.addEventListener('touchmove',stop,{passive:false});['touchstart','touchend','pointerdown','mousedown','click'].forEach(k=>ov.addEventListener(k,e=>e.stopPropagation()));

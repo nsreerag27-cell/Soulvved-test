@@ -344,10 +344,11 @@
       if (!useCov) { p.c.style.removeProperty('--cv'); p.c.style.visibility = ''; }
     });
     hwVars();
+    mq2W = mq2 ? mq2.offsetWidth : 0;
     var sh = document.documentElement.scrollHeight;
     if (on && (sh !== lastSH || innerWidth !== W || innerHeight !== VH)) { lastSH = sh; bgSize(); }
   }
-  var lastSH = 0;
+  var lastSH = 0, mq2W = 0;
   /* section 5: keep the gradient continuous across its two halves */
   function hwVars() {
     var a = $('#hw'), b = $('#story'); if (!a || !b) return;
@@ -375,10 +376,10 @@
     if (els.hw) { var e = 1 - prog('hw', 1, .45); set(els.hw, '--e', e); if (els.story) set(els.story, '--e', e); }
     if (els.n7) set(els.n7, '--e7', 1 - prog('n7', 1, .5));
     if (els.st) set(els.st, '--f', prog('st', .75, .15));
-    if (mq && T.mq) {
+    if (mq && T.mq && scrollY > T.mq.top - vh * 1.5 && scrollY < T.mq.top + T.mq.h + vh * 1.5) {
       var x = (scrollY - T.mq.top + vh) * -.35;
       mq.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)';
-      if (mq2) mq2.style.transform = 'translate3d(' + Math.round(-x - mq2.offsetWidth * .4) + 'px,0,0)';
+      if (mq2) mq2.style.transform = 'translate3d(' + Math.round(-x - mq2W * .4) + 'px,0,0)';
     }
     if (desk()) COV.forEach(function (p) {
       var cv = p.c === els.n1 ? hh : clamp((scrollY + vh - p.top) / vh);

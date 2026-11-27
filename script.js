@@ -92,12 +92,12 @@ $('#f').onsubmit = async e => {
    so it ALWAYS runs its full ~5 s, even if the page is ready sooner. JS only cleans up afterwards and re-starts it when GenZ is toggled on. */
 const gLoad=$('#gload'),hEl=document.documentElement;
 let gRun=hEl.classList.contains('gzl');                              // true when the page was opened with the loader already running
-let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src='assets/phone3d.js?v=123';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
+let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src='assets/phone3d.js?v=127';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
 function gEnd(){document.documentElement.classList.add('lo');if(!B.classList.contains('genz'))loadP3();if(!gRun)return;gRun=false;hEl.classList.remove('gzl');B.classList.remove('gzl-on');if(gLoad)gLoad.classList.remove('run')}   // unlock scrolling, hide the loader
 /* The loader is a CSS timeline (words speed up, then slow down, then the logo holds). The heavy work (3D chai, notes, phone 3D) starts while the words slow down; the wipe only starts once the logo has been shown for 1 s AND that work is done (hard cap 10 s). */
 window.__warm=window.__warm||[];
 function runWarm(){if(document.body.classList.contains('genz'))__warm.forEach((f,i)=>setTimeout(f,i*1100));else loadP3()}
-function ldReady(){const b=document.body;if(b.classList.contains('genz'))return !!(window.CHAI&&CHAI.mounted)&&!!(window.NOTES&&NOTES.mounted);return !!(window.P3D&&(P3D.ready||P3D.failed))}
+function ldReady(){const b=document.body;if(b.classList.contains('genz'))return (!$('#g5')||!!(window.CHAI&&CHAI.mounted))&&(!$('#nts')||!!(window.NOTES&&NOTES.mounted));return !!(window.P3D&&(P3D.ready||P3D.failed))}
 function armLoader(){const R=window.__reel&&__reel.info,t0=R?R.t0:performance.now(),logoAt=R?R.logoAt:5150,warmAt=Math.max(1800,R?R.brakeAt:3000);setTimeout(runWarm,Math.max(0,warmAt-(performance.now()-t0)));
  (function chk(){const t=performance.now()-t0,min=logoAt+1000;if(t>=min&&(ldReady()||t>min+(hEl.classList.contains('ldt-genz')?3500:2500))){setTimeout(()=>{document.documentElement.classList.add('lo');if(gLoad)gLoad.classList.add('out')},ldReady()?300:0);setTimeout(gEnd,1500);return}setTimeout(chk,100)})()}
 if(gLoad)gLoad.addEventListener('animationend',e=>{if(e.animationName==='glout')gEnd()});   // the wipe finished
@@ -290,12 +290,12 @@ $$('#gm .st').forEach(st=>{let sx=0,sy=0,dx=0,dy=0,mv=0,on=false;
 $('#g1').addEventListener('pointerdown',e=>{if(!gOn()||RM||e.target.closest('button,a,.win,.st'))return;const h=document.createElement('i');h.className='pxh';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.setProperty('--x',((Math.random()-.5)*60).toFixed(0)+'px');B.appendChild(h);setTimeout(()=>h.remove(),1000)});
 
 /* ---- story: one pinned stage, three scrapbook-brat scenes, a scan line sweeps up between them ---- */
-const gs=$('#gstory'),gst=$('#gstage'),gcv=$('#gcv'),gcx=gcv.getContext('2d'),gsc=$$('.gs-sc'),ghn=$('#ghn'),gpips=$$('.gs-pips i'),gdots=$$('#gd a'),ganc=[0,.9,1.75];
+const gs=$('#gstory'),gst=$('#gstage'),gcv=$('#gcv'),gcx=gcv?gcv.getContext('2d'):null,gsc=$$('.gs-sc'),ghn=$('#ghn'),gpips=$$('.gs-pips i'),gdots=$$('#gd a'),ganc=[0,.9,1.75];
 const TRN=[[.1,.85],[.95,1.7]],STOT=1.8;
 let gL=null,gRaf=0,gLast=-9,gDPR=1;
 const ease=t=>.5-Math.cos(Math.PI*t)/2;
 const rnd=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
-function gLay(){if(!bImgOn){bImgOn=1;BIMG.onload=gKick;BIMG.src='assets/proposal.png'}const W=gst.clientWidth,H=gst.clientHeight;if(!W||!H)return;
+function gLay(){if(!gs)return;if(!bImgOn){bImgOn=1;BIMG.onload=gKick;BIMG.src='assets/proposal.png'}const W=gst.clientWidth,H=gst.clientHeight;if(!W||!H)return;
  gDPR=Math.min(devicePixelRatio||1,touch?1.5:2);gcv.width=Math.round(W*gDPR);gcv.height=Math.round(H*gDPR);
  const nh=(navEl?navEl.offsetHeight:70),hud=44,m=W<=820&&H>W*.95,pad=Math.round(Math.max(18,W*(m?.05:.06)));
  const S=Math.floor(m?Math.min(W-pad*2,(H-nh-hud)*(H<700?.31:.4)):Math.min(W*.4,(H-nh-hud)*.8,640));
@@ -359,14 +359,14 @@ function gDraw(s,top){const W=gcv.width,H=gcv.height,x=gcx;x.clearRect(0,0,W,H);
   const Hh=gL.H;gsc.forEach((el,i)=>{el.classList.toggle('on',i===k||i===k+1);if(i===k){el.style.clipPath=`inset(0 0 ${Hh-lineY/gDPR}px 0)`;el.firstChild.style.setProperty('--ty',(-(1-lf)*Hh*.1).toFixed(1)+'px')}else if(i===k+1){el.style.clipPath=`inset(${lineY/gDPR}px 0 0 0)`;el.firstChild.style.setProperty('--ty',(lf*Hh*.22).toFixed(1)+'px')}else el.style.clipPath=''})}
  ghn.textContent='0'+(act+1);gpips.forEach((p,i)=>p.classList.toggle('on',i<=act));
 }
-gst.addEventListener('focusin',e=>{const sc=e.target.closest&&e.target.closest('.gs-sc');if(!sc||sc.classList.contains('on'))return;const a=$('#g'+(+sc.dataset.i+2));if(a)sGo(a.getBoundingClientRect().top+scrollY)});
+gst&&gst.addEventListener('focusin',e=>{const sc=e.target.closest&&e.target.closest('.gs-sc');if(!sc||sc.classList.contains('on'))return;const a=$('#g'+(+sc.dataset.i+2));if(a)sGo(a.getBoundingClientRect().top+scrollY)});
 function gAct(s){for(let j=0;j<2;j++)if(s>TRN[j][0]&&s<TRN[j][1])return ease((s-TRN[j][0])/(TRN[j][1]-TRN[j][0]))>.5?j+1:j;return s<=TRN[0][0]?0:s<TRN[1][0]?1:2}
 let gDot=-1;
-function gFrame(){gRaf=0;if(!gOn()||!gL)return;const r=gs.getBoundingClientRect(),s=cl(-r.top/gL.H,0,STOT),q=Math.round(s*4000)/4000;
+function gFrame(){gRaf=0;if(!gs||!gOn()||!gL)return;const r=gs.getBoundingClientRect(),s=cl(-r.top/gL.H,0,STOT),q=Math.round(s*4000)/4000;
  const d=r.top>gL.H*.5?0:r.bottom<gL.H*.55?4:gAct(s)+1;if(d!==gDot){gDot=d;gdots.forEach((a,i)=>a.classList.toggle('on',i===d))}
  if(q===gLast)return;gLast=q;gDraw(s,scrollY+r.top)}
 function gKick(){if(!gRaf)gRaf=requestAnimationFrame(gFrame)}
-addEventListener('scroll',gKick,{passive:true});let gRt=0;addEventListener('resize',()=>{if(!gOn())return;clearTimeout(gRt);gRt=setTimeout(()=>{const W=gst.clientWidth,H=gst.clientHeight;if(gL&&W===gL.W&&Math.abs(H-gL.H)<120)return;gLay()},150)});
+addEventListener('scroll',gKick,{passive:true});let gRt=0;addEventListener('resize',()=>{if(!gOn()||!gst)return;clearTimeout(gRt);gRt=setTimeout(()=>{const W=gst.clientWidth,H=gst.clientHeight;if(gL&&W===gL.W&&Math.abs(H-gL.H)<120)return;gLay()},150)});
 new MutationObserver(()=>{if(gOn())gLay()}).observe(B,{attributes:true,attributeFilter:['class']});
 if(gOn())gLay();
 /* GenZ: inertial wheel scrolling + eased anchor jumps (touch keeps its native momentum) */
@@ -402,7 +402,7 @@ if(location.hash==='#join')setTimeout(()=>{const j=$('[data-join]');if(j)j.click
 (function(){const el=$('#nts');if(!el)return;let busy=0;
  function go(){if(!document.body.classList.contains('genz')||(window.NOTES&&NOTES.mounted))return;
   if(window.NOTES){NOTES.mount(el);return}
-  if(busy)return;busy=1;const s=document.createElement('script');s.src='assets/notes.js';s.onload=()=>{busy=0;if(document.body.classList.contains('genz'))NOTES.mount(el)};s.onerror=()=>{busy=0};document.head.appendChild(s)}
+  if(busy)return;busy=1;const s=document.createElement('script');s.src='assets/notes.js?v=127';s.onload=()=>{busy=0;if(document.body.classList.contains('genz'))NOTES.mount(el)};s.onerror=()=>{busy=0};document.head.appendChild(s)}
  new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:'900px 0px'}).observe($('#g5')||el);
  (window.__warm=window.__warm||[]).push(go);
 })();
@@ -422,7 +422,7 @@ if(location.hash==='#join')setTimeout(()=>{const j=$('[data-join]');if(j)j.click
  addEventListener('pagehide',()=>{if(tm)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&tm)save()});
 })();
 /* GenZ section 5 · spill the tea: the 3D chai glass (assets/chai.js) loads only when this section is near the viewport; without WebGL the 2D version (assets/chai2d.js) takes over */
-(function(){const sec=$('#g5');if(!sec)return;let busy=0,src='assets/chai.js';
+(function(){const sec=$('#g5');if(!sec)return;let busy=0,src='assets/chai.js?v=127';
  function mount(){if(CHAI.mount(sec)===false&&CHAI.failed&&src!=='assets/chai2d.js'){src='assets/chai2d.js';window.CHAI=null;go()}}
  function go(){if(!document.body.classList.contains('genz')||(window.CHAI&&CHAI.mounted))return;
   if(window.CHAI&&CHAI.mount){mount();return}
@@ -501,14 +501,14 @@ function fade(c,x,y){let o=1;for(const z of Z){const cx=Math.max(z.l,Math.min(x+
  const top=Math.min(1,(y+c.h)/120),bot=Math.min(1,(H-y)/80);return o*Math.max(0,Math.min(top,bot))}
 
 let last=0;
-function frame(t,once){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+function frame(t,once){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(zD){zD=0;Z=zones()}for(const c of cards)if(c.mh){c.mh=0;c.h=c.el.offsetHeight}
  calm+=(((hovered||cur)?1:0)-calm)*.12;const run=1-calm;clock+=dt*run;
  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
  const pr=pad.getBoundingClientRect(),sr=sec.getBoundingClientRect(),pcx=pr.left-sr.left+pr.width/2;
  for(const c of cards){const D=DEP[c.d];
   const target=(hovered===c||c.open)?0:1;c.pause+=(target-c.pause)*.08;
   c.y-=c.v*dt*c.pause*run*(RM?0:1);
-  if(c.y<-c.h-20){c.y=H+20+Math.random()*60;const nt=T[pool++%T.length];c.text=nt;c.mine=false;c.el.classList.remove('mine');c.el.querySelector('p').textContent=nt;c.el.querySelector('small').textContent='Anonymous';c.el.setAttribute('aria-label','Read thought: '+nt);c.h=c.el.offsetHeight}
+  if(c.y<-c.h-20){c.y=H+20+Math.random()*60;const nt=T[pool++%T.length];c.text=nt;c.mine=false;c.el.classList.remove('mine');c.el.querySelector('p').textContent=nt;c.el.querySelector('small').textContent='Anonymous';c.el.setAttribute('aria-label','Read thought: '+nt);c.mh=1}
   const sway=RM?0:Math.sin(clock*c.sp+c.ph)*c.sw;
   /* while the visitor types, nearby cards drift aside to make room */
   const near=Math.max(0,1-Math.abs(c.y+c.h/2-(H-200))/260);const side=(c.x+c.w/2)<pcx?-1:1;
@@ -521,9 +521,9 @@ function frame(t,once){const dt=Math.min(.05,(t-last)/1000||0);last=t;
   c.el.style.pointerEvents=o<.3?'none':'auto';c.el.tabIndex=o<.3?-1:0}
  if(!once&&running)requestAnimationFrame(frame)}
 function start(){if(running)return;running=true;last=performance.now();requestAnimationFrame(frame)}
-new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!matchMedia('(max-width:1023.98px)').matches){if(sec.clientWidth!==W||sec.clientHeight!==H)build();Z=zones();start()}else running=false})}).observe(sec);
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!matchMedia('(max-width:1023.98px)').matches){if(sec.clientWidth!==W||sec.clientHeight!==H)build();Z=zones();start()}else running=false})},{rootMargin:'300px 0px'}).observe(sec);
 addEventListener('resize',()=>{clearTimeout(sec._rz);sec._rz=setTimeout(()=>{build();Z=zones()},200)});
-addEventListener('scroll',()=>{Z=zones()},{passive:true});
+let zD=0;addEventListener('scroll',()=>{if(running)zD=1},{passive:true});
 sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const r=sec.getBoundingClientRect();if(hovered)return;tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
 sec.addEventListener('pointerleave',()=>{tmx=tmy=0});
 
